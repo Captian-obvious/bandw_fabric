@@ -17,7 +17,7 @@ public class BladeOfLight extends SwordItemWithEffect {
         super(material,attackDamage,attackSpeed,settings);
     };
     @Override
-    public void weapon_effect(ItemStack stack, LivingEntity target, LivingEntity attacker){
+    public void weaponEffect(ItemStack stack, LivingEntity target, LivingEntity attacker){
         if (target!=null && attacker!=null){
             /*target.setHealth(target.getMaxHealth());
             ServerWorld world=(ServerWorld) target.getWorld();

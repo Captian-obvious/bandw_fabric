@@ -7,7 +7,6 @@ import com.normalorg.bandw.client.particle.ModParticlesClient;
 import com.normalorg.bandw.client.render.entity.ModEntityRenderers;
 import com.normalorg.bandw.client.render.entity.model.ModEntityModelLayers;
 import com.normalorg.bandw.client.render.block.entity.ModBlockEntityRenderers;
-import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 
 // CLIENT MAIN INITIALIZER - If you need to register, initialize, or otherwise start client sided only things, this is the target initializer.
 // --Superduperdev2

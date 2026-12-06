@@ -16,7 +16,6 @@ import com.normalorg.bandw.entity.ModEntityAttributes;
 import com.normalorg.bandw.util.CharterContractManager;
 import com.normalorg.bandw.util.ModChecker;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.util.Identifier;
 import net.minecraft.item.Item;
 import org.slf4j.Logger;

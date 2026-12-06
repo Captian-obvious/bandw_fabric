@@ -1,28 +1,21 @@
 package com.normalorg.bandw.item;
 
 import com.normalorg.bandw.Defiance;
-import com.normalorg.bandw.sound.ModSounds;
 import com.normalorg.bandw.component.ModComponents;
 import com.normalorg.bandw.entity.damage.ModDamageSources;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.sound.SoundCategory;
-import net.minecraft.item.Item.Settings;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
-import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.LightningEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.world.World;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.particle.DustParticleEffect;
-import net.minecraft.world.explosion.Explosion;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.Formatting;
@@ -33,7 +26,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.List;
 
 public class Casshen extends SwordItemWithEffect {
-    private int oldCharge=0;
     private boolean isLaserEnabled=false;
     private ScheduledExecutorService timed_effect_executor;
     public Casshen(ToolMaterial material,int attackDamage,float attackSpeed,Settings settings){
@@ -58,7 +50,7 @@ public class Casshen extends SwordItemWithEffect {
                     // Superduperdev2 was here - 2025-10-5
                     if (this.isLaserEnabled){
                         DamageSource damageSource=new DamageSource(serverworld.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.CASSHEN_BEAM.getValue()).get());
-                        
+                        target.damage(serverworld,damageSource,target.getMaxHealth());
                     }else{
                         Entity entityAttacker=(Entity) attacker;
                         DamageSource damageSource=new DamageSource(serverworld.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.CASSHEN_EXPLOSION.getValue()).get());
@@ -73,7 +65,7 @@ public class Casshen extends SwordItemWithEffect {
         return super.postHit(stack, target, attacker);
     };
     @Override
-    public void weapon_effect(ItemStack stack, LivingEntity target, LivingEntity attacker){
+    public void weaponEffect(ItemStack stack, LivingEntity target, LivingEntity attacker){
         if (target!=null && attacker!=null){
             target.setHealth(target.getMaxHealth());
             ServerWorld world=(ServerWorld) target.getWorld();
@@ -84,7 +76,7 @@ public class Casshen extends SwordItemWithEffect {
             this.timed_effect_executor.schedule(() -> {
                 DamageSource damageSource=new DamageSource(world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.NONSEVERING_STRIKE.getValue()).get());
                 BlockPos pos=target.getBlockPos();
-                Vec3d particlePos=Vec3d.ofBottomCenter(pos);
+                //Vec3d particlePos=Vec3d.ofBottomCenter(pos);
                 LightningEntity bolt=new LightningEntity(EntityType.LIGHTNING_BOLT,world);
                 bolt.refreshPositionAfterTeleport(Vec3d.ofBottomCenter(pos));
                 /*int charter_color=16762880;
@@ -118,10 +110,9 @@ public class Casshen extends SwordItemWithEffect {
         super.appendTooltip(stack, context, tooltip, type);
     };
     public void setCharge(ItemStack stack, int charge) {
-        this.oldCharge=stack.set(ModComponents.CHARGE_COMPONENT,charge);
+        stack.set(ModComponents.CHARGE_COMPONENT,charge);
     };
     public int getCharge(ItemStack stack) {
-        int charge=stack.getOrDefault(ModComponents.CHARGE_COMPONENT,0);
-        return charge;
+        return stack.getOrDefault(ModComponents.CHARGE_COMPONENT,0);
     };
 };
