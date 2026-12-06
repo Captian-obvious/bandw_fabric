@@ -19,14 +19,15 @@ repositories {
 }
 
 loom {
+	accessWidenerPath=file("src/main/resources/bandw.accesswidener")
 	splitEnvironmentSourceSets()
-
 	mods {
 		"bandw" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
 	}
+	
 }
 
 dependencies {
