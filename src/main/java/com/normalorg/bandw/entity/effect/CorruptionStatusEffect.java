@@ -1,20 +1,12 @@
 package com.normalorg.bandw.entity.effect;
 
-import com.normalorg.bandw.Defiance;
-import com.normalorg.bandw.block.ModBlocks;
 import com.normalorg.bandw.world.ModDimensions;
 import com.normalorg.bandw.logic.corruption.CorruptionManager;
-import com.normalorg.bandw.sound.ModSounds;
-import net.minecraft.sound.SoundCategory;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Block;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
 
 public class CorruptionStatusEffect extends StatusEffect {
     public CorruptionStatusEffect(StatusEffectCategory category, int color) {

@@ -1,5 +1,7 @@
 {
     "exhaustion": 0.0,
     "message_id": "fractured",
-    "scaling": "when_caused_by_living_non_player"
+    "scaling": "when_caused_by_living_non_player",
+    "no_knockback": true,
+    "bypasses_armor": true
 }

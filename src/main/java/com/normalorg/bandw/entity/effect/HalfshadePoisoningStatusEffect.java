@@ -3,7 +3,6 @@ package com.normalorg.bandw.entity.effect;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.registry.RegistryKeys;
@@ -23,8 +22,7 @@ public class HalfshadePoisoningStatusEffect extends StatusEffect {
     public boolean applyUpdateEffect(ServerWorld world,LivingEntity entity, int amplifier) {
         if (entity instanceof LivingEntity){
             DamageSource damageSource=new DamageSource(world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(DamageTypes.MAGIC.getValue()).get());
-            float damage = 1.0F; // You can adjust this value as needed
-            entity.damage(world,damageSource,damage);
+            entity.damage(world,damageSource,1.0F);
         };
         return super.applyUpdateEffect(world,entity,amplifier);
     };

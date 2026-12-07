@@ -1,15 +1,9 @@
 package com.normalorg.bandw.entity.damage;
 
 import com.normalorg.bandw.Defiance;
-import com.normalorg.bandw.entity.effect.*;
-import com.mojang.serialization.Codec;
-import net.minecraft.component.ComponentType;
 import net.minecraft.util.Identifier;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.entity.damage.DamageType;
 
 public class ModDamageSources {

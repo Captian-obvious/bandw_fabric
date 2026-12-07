@@ -14,16 +14,17 @@ public class CorruptionManager {
     private static final Random random = new Random();
     public static void corruptArea(ServerWorld world, BlockPos center, int range) {
         Vec3d soundPos = Vec3d.ofBottomCenter(center);
-        world.playSound(null, soundPos.getX(), soundPos.getY(), soundPos.getZ(),
-            ModSounds.CORRUPT, SoundCategory.PLAYERS, 1.0F, 1.0F);
-        // Primary cube corruption
+        int blocksCorrupted = 0;
         for (BlockPos pos : BlockPos.iterate(center.add(-range, -range, -range), center.add(range, range, range))) {
-            corruptBlock(world, pos);
+            blocksCorrupted+=corruptBlock(world, pos);
         };
-        // Spawn tendrils outward
         int tendrilCount = 3 + random.nextInt(3); // 3 to 5 tendrils
         for (int i = 0; i < tendrilCount; i++) {
             spawnTendril(world, center, range + 8 + random.nextInt(8)); // Tendril length between 8 and 16
+        };
+        if (blocksCorrupted > 0) {
+            world.playSound(null, soundPos.getX(), soundPos.getY(), soundPos.getZ(),
+                ModSounds.CORRUPT, SoundCategory.PLAYERS, 1.0F, 1.0F);
         };
     };
     private static void spawnTendril(ServerWorld world, BlockPos origin, int length) {
@@ -42,11 +43,13 @@ public class CorruptionManager {
             corruptBlock(world, pos);
         };
     };
-    private static void corruptBlock(ServerWorld world, BlockPos pos) {
+    private static int corruptBlock(ServerWorld world, BlockPos pos) {
         BlockState currentState = world.getBlockState(pos);
         Block corruptBlock = CorruptionRegistry.getReplacement(currentState.getBlock());
         if (corruptBlock != currentState.getBlock()) {
             world.setBlockState(pos, corruptBlock.getDefaultState());
+            return 1;
         };
+        return 0;
     };
 };

@@ -6,5 +6,6 @@
     "bypasses_armor": true,
     "bypasses_effects": true,
     "bypasses_invulnerability": true,
-    "bypasses_enchantments": true
+    "bypasses_enchantments": true,
+    "no_knockback": true
 }

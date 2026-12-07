@@ -1,13 +1,11 @@
 package com.normalorg.bandw.entity.effect;
 
 import com.normalorg.bandw.Defiance;
-import com.normalorg.bandw.entity.effect.ModEffects;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 
 public class CleansingStatusEffect extends StatusEffect {
@@ -17,27 +15,24 @@ public class CleansingStatusEffect extends StatusEffect {
     // Override methods to define the custom effect behavior
     @Override
     public boolean canApplyUpdateEffect(int duration, int amplifier) {
-        return super.canApplyUpdateEffect(duration,amplifier);
+        return true;
     };
     @Override
     public boolean applyUpdateEffect(ServerWorld world,LivingEntity entity, int amplifier) {
-        if (entity instanceof LivingEntity){
-            if (entity.hasStatusEffect(ModEffects.CORRUPTION)){
-                StatusEffectInstance instance = new StatusEffectInstance(ModEffects.CORRUPTION,1,255);
-                StatusEffectInstance instance2 = new StatusEffectInstance(ModEffects.DARKENING,200,1);
-                StatusEffectInstance instance3 = new StatusEffectInstance(StatusEffects.NAUSEA,200,2);
-                boolean success=entity.addStatusEffect(instance);
-                boolean success2=entity.addStatusEffect(instance2);
-                boolean success3=entity.addStatusEffect(instance3);
-                if (!success){
-                    Defiance.LOGGER.info("Failed to remove effect 'bandw:corruption' from entity, ignoring and continuing");
-                };
-                if (!success2){
-                    Defiance.LOGGER.info("Failed to add effect 'bandw:darkening' to entity, ignoring and continuing");
-                };
-                if (!success3){
-                    Defiance.LOGGER.info("Failed to add effect 'minecraft:nausea' to entity, ignoring and continuing");
-                };
+        if (entity.hasStatusEffect(ModEffects.CORRUPTION)){
+            StatusEffectInstance instance = new StatusEffectInstance(ModEffects.DARKENING,200,1);
+            StatusEffectInstance instance2 = new StatusEffectInstance(StatusEffects.NAUSEA,200,2);
+            boolean success=entity.removeStatusEffect(ModEffects.CORRUPTION);
+            boolean success2=entity.addStatusEffect(instance);
+            boolean success3=entity.addStatusEffect(instance2);
+            if (!success){
+                Defiance.LOGGER.info("Failed to remove effect 'bandw:corruption' from entity, ignoring and continuing");
+            };
+            if (!success2){
+                Defiance.LOGGER.info("Failed to add effect 'bandw:darkening' to entity, ignoring and continuing");
+            };
+            if (!success3){
+                Defiance.LOGGER.info("Failed to add effect 'minecraft:nausea' to entity, ignoring and continuing");
             };
         };
         return super.applyUpdateEffect(world,entity,amplifier);
