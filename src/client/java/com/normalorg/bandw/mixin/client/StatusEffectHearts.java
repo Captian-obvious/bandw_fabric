@@ -23,7 +23,7 @@ public abstract class StatusEffectHearts {
     @Unique
     private static final Identifier CRYSTAL_INFESTATION_HEARTS=Identifier.of(DefianceClient.MOD_ID,"textures/gui/hearts/crystal_infestation_hearts.png");
     @Inject(method = "drawHeart", at = @At("HEAD"), cancellable = true)
-    private void bandw$drawEffectHeart(DrawContext ctx,InGameHud.HeartType type,int x,int y,boolean hardcore,boolean blinking,boolean half,CallbackInfo info){
+    private void drawEffectHeart(DrawContext ctx,InGameHud.HeartType type,int x,int y,boolean hardcore,boolean blinking,boolean half,CallbackInfo info){
         if (!blinking && type == InGameHud.HeartType.NORMAL && MinecraftClient.getInstance().cameraEntity instanceof PlayerEntity player && (player.hasStatusEffect(ModEffects.DARKENING) || player.hasStatusEffect(ModEffects.HALFSHADE_POISONING) || player.hasStatusEffect(ModEffects.CRYSTAL_INFESTATION))){
             Identifier heartTexture = null;
             boolean hasCrystalInfestation = (player.hasStatusEffect(ModEffects.CRYSTAL_INFESTATION));

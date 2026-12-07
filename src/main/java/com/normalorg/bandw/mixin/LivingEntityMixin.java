@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class LivingEntityMixin{
     @Unique
     private boolean hasKillEffectFired=false;
-    @Inject(method = "damage", at = @At("HEAD"))
+    @Inject(method = "damage", at = @At("HEAD"), cancellable = true)
     private void onDamage(ServerWorld world,DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         if ((Object)this instanceof LivingEntity target && !target.getWorld().isClient) {
             float resultingHealth = target.getHealth() - amount;
@@ -28,12 +28,10 @@ public class LivingEntityMixin{
                     effectItem.onKill(target, attacker);
                 } else if (!(item.getItem() instanceof ItemWithKillEffect)) {
                     for (ItemStack stack : attacker.getInventory().main) {
-                        if (stack.getItem() instanceof ItemWithKillEffect effectItem && effectItem.canUseWhenNotInMainHand) {
-                            if (effectItem.canUseWhenNotInMainHand) {
-                                hasKillEffectFired=true;
-                                effectItem.onKill(target, attacker);
-                                break;
-                            };
+                        if (stack.getItem() instanceof ItemWithKillEffect effectItem && effectItem.canUseWhenNotInMainHand()) {
+                            hasKillEffectFired=true;
+                            effectItem.onKill(target, attacker);
+                            break;
                         };
                     };
                 };

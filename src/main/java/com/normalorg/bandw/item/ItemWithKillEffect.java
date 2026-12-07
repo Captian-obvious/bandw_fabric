@@ -4,7 +4,9 @@ import com.normalorg.bandw.Defiance;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.Item;
 public class ItemWithKillEffect extends Item {
-    public boolean canUseWhenNotInMainHand=false;
+    public boolean canUseWhenNotInMainHand() {
+        return false;
+    }
     public ItemWithKillEffect(Settings settings) {
         super(settings);
     };

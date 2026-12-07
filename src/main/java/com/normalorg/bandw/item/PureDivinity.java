@@ -28,7 +28,6 @@ public class PureDivinity extends ItemWithKillEffect {
     private ScheduledExecutorService timed_effect_executor;
     private int timeSinceLastSoundPlayed=0;
     private int timeBetweenSoundsTicks=10000;
-    public boolean canUseWhenNotInMainHand=true;
     public PureDivinity(Settings settings) {
         super(settings);
     };
@@ -71,7 +70,8 @@ public class PureDivinity extends ItemWithKillEffect {
         tooltip.add(Text.translatable("itemTooltip.bandw.pure_divinity").formatted(Formatting.GOLD));
         super.appendTooltip(stack, context, tooltip, type);
     };
-    public boolean isEnabled() {
+    @Override 
+    public boolean canUseWhenNotInMainHand() {
         return true;
     };
     @Override 
