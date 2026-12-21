@@ -3,18 +3,10 @@ package com.normalorg.bandw.item;
 import com.normalorg.bandw.Defiance;
 import com.normalorg.bandw.entity.effect.ModEffects;
 import net.minecraft.item.SwordItem;
-import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.item.ToolMaterial;
-import net.minecraft.item.Item.Settings;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.SpawnReason;
-import net.minecraft.entity.LightningEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
 
 public class HalfshadeBlade extends SwordItem {
     public HalfshadeBlade(ToolMaterial material,int attackDamage,float attackSpeed,Settings settings){

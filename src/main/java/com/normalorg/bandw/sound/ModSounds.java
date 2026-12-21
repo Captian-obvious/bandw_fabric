@@ -1,12 +1,10 @@
 package com.normalorg.bandw.sound;
 
 import com.normalorg.bandw.Defiance;
-import com.normalorg.bandw.entity.effect.*;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.Registries;
-import net.minecraft.registry.entry.RegistryEntry;
 
 public class ModSounds {
     public static final SoundEvent CORRUPT=registerSound("corrupt");

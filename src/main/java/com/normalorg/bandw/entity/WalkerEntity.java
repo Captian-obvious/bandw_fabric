@@ -8,10 +8,10 @@ import net.minecraft.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.LookAroundGoal;
 import net.minecraft.entity.ai.goal.WanderAroundFarGoal;
-import net.minecraft.predicate.entity.EntityPredicate;
-import net.minecraft.predicate.entity.EntityPredicates;
+// import net.minecraft.predicate.entity.EntityPredicate;
+// import net.minecraft.predicate.entity.EntityPredicates;
 import net.minecraft.entity.mob.PathAwareEntity;
-import net.minecraft.entity.mob.HostileEntity;
+// import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.world.World;
 
 public class WalkerEntity extends PathAwareEntity {
@@ -31,9 +31,9 @@ public class WalkerEntity extends PathAwareEntity {
     };
     @Override
     protected void initGoals() {
-        this.goalSelector.add(1, new WalkerAttackGoal(this, 1.0, true)); // Attack targets
-        this.goalSelector.add(2, new ActiveTargetGoal<LivingEntity>(this,LivingEntity.class,10,true,true,null)); // Follow targets
-        this.goalSelector.add(3, new WanderAroundFarGoal(this, 1.0)); // Wander behavior
-        this.goalSelector.add(4, new LookAroundGoal(this)); // Optional: look around randomly
+        this.goalSelector.add(1, new WalkerAttackGoal(this, 1.0, true));
+        this.goalSelector.add(2, new ActiveTargetGoal<LivingEntity>(this,LivingEntity.class,10,true,true,null));
+        this.goalSelector.add(3, new WanderAroundFarGoal(this, 1.0));
+        this.goalSelector.add(4, new LookAroundGoal(this));
     };
 };

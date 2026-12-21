@@ -80,6 +80,9 @@ public class Shield {
         this.isActive = !this.isActive;
         this.on_active_changed.apply(this.isActive);
     };
+    public Vec3d getPosition() {
+        return this.position;
+    };
     public boolean getIsActive() {
         return this.isActive;
     };
@@ -107,5 +110,8 @@ public class Shield {
     public void setMaxStrength(float val) {
         this.maxStrength=val;
         this.on_change.apply(this.size,this.strength);
+    };
+    public void setPosition(Vec3d val) {
+        this.position=val;
     };
 };

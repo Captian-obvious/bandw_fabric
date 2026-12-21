@@ -1,5 +1,5 @@
 package com.normalorg.bandw.util;
-// Imports
+
 import net.fabricmc.loader.api.FabricLoader;
 // mod checker utility
 // This class checks if a mod is loaded and if given the version argument,that it has a specific version

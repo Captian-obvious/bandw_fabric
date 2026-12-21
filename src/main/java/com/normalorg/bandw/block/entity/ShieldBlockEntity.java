@@ -59,17 +59,35 @@ public class ShieldBlockEntity extends BlockEntity {
     };
     public void markChanged() {
         if (this.world != null) {
-            this.world.markDirty(this.pos); // Ensures saving
+            this.world.markDirty(this.pos);
         };
-        this.markDirty(); // Tells Minecraft data has changed
-    };
-    public void tick() {
-        if (this.shield != null) {
-            this.shield.expand(0.05f); // Example: Expand shield gradually
-            this.shield.weaken(0.005f); // Example: Weaken shield gradually
-        };
+        this.markDirty();
     };
     public Shield getShield(){
         return this.shield;
+    };
+    public float getSize() {
+        return this.size;
+    };
+    public float getStrength() {
+        return this.strength;
+    };
+    public float getMaxStrength() {
+        return this.max_strength;
+    };
+    public boolean getIsActive() {
+        return this.active;
+    };
+    public void setSize(float size) {
+        this.shield.setSize(size);
+    };
+    public void setStrength(float strength) {
+        this.shield.setStrength(strength);
+    };
+    public void setMaxStrength(float maxStrength) {
+        this.shield.setMaxStrength(maxStrength);
+    };
+    public void setIsActive(boolean isActive) {
+        this.shield.setIsActive(isActive);
     };
 };

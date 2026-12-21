@@ -1,9 +1,7 @@
 package com.normalorg.bandw.block;
 
 import com.normalorg.bandw.Defiance;
-import com.normalorg.bandw.block.entity.ShieldBlockEntity;
 import com.normalorg.bandw.registry.CorruptionRegistry;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.PillarBlock;
@@ -18,7 +16,6 @@ import net.minecraft.registry.Registry;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryKey;
-import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.block.AbstractBlock.Settings;
 import java.util.function.BiFunction;
@@ -67,6 +64,7 @@ public class ModBlocks {
     public static final Block CORRUPTED_DIRT=register("corrupted_dirt", Block::new, Settings.create().sounds(BlockSoundGroup.GRAVEL).strength(2.0F, 1.0F),true);
     public static final Block CORRUPTED_GRASS_BLOCK=register("corrupted_grass_block", CorruptedGrassBlock::new, Settings.create().sounds(BlockSoundGroup.GRASS).strength(2.0F, 1.0F),true);
     public static final Block SHIELD_OF_LIGHT_BLOCK=register("shield_of_light", ShieldOfLightBlock::new, Settings.create().sounds(BlockSoundGroup.STONE).strength(4.0F, 12.0F),true);
+    
     private static RegistryKey<Block> keyOfBlock(String name){
         return RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(Defiance.MOD_ID, name));
     };
@@ -76,8 +74,6 @@ public class ModBlocks {
     private static Block register(String name,Function<Settings, Block> blockFactory,Settings settings,boolean shouldRegisterItem){
         RegistryKey<Block> blockKey=keyOfBlock(name);
         Block block=blockFactory.apply(settings.registryKey(blockKey));
-        // Sometimes, you may not want to register an item for the block.
-        // // Eg: if it's a technical block like `minecraft:moving_piston` or `minecraft:end_gateway`
         if (shouldRegisterItem){
             RegistryKey<Item> itemKey=keyOfItem(name);
             BlockItem blockItem=new BlockItem(block,new Item.Settings().registryKey(itemKey));
@@ -88,8 +84,6 @@ public class ModBlocks {
     private static Block registerStairs(String name,BiFunction<BlockState, Settings, Block> blockFactory,BlockState baseState,Settings settings,boolean shouldRegisterItem){
         RegistryKey<Block> blockKey=keyOfBlock(name);
         Block block=blockFactory.apply(baseState,settings.registryKey(blockKey));
-        // Sometimes, you may not want to register an item for the block.
-        // // Eg: if it's a technical block like `minecraft:moving_piston` or `minecraft:end_gateway`
         if (shouldRegisterItem){
             RegistryKey<Item> itemKey=keyOfItem(name);
             BlockItem blockItem=new BlockItem(block,new Item.Settings().registryKey(itemKey));
@@ -97,21 +91,17 @@ public class ModBlocks {
         };
         return Registry.register(Registries.BLOCK, blockKey, block);
     };
-    private static Block register(Block block, RegistryKey key, boolean shouldRegisterItem) {
-        // Ensure block and name are not null
+    /*private static Block register(Block block, RegistryKey<Block> key, boolean shouldRegisterItem) {
         if (block == null || key == null) {
             throw new IllegalArgumentException("Block and key must not be null");
         };
-        // Create the key for the block
-        // Register the block item if needed
         if (shouldRegisterItem) {
             RegistryKey<Item> itemkey=RegistryKey.of(RegistryKeys.ITEM,key.getValue());
             BlockItem blockItem=new BlockItem(block, new Item.Settings().registryKey(itemkey));
             Registry.register(Registries.ITEM, itemkey, blockItem);
         };
-        // Register the block
         return Registry.register(Registries.BLOCK, key, block);
-    };
+    };*/
     public static void registerBlocks() {
         Defiance.LOGGER.info("Registering blocks for " + Defiance.MOD_ID);
     };

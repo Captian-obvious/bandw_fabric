@@ -24,7 +24,7 @@ public abstract class StatusEffectHearts {
     private static final Identifier CRYSTAL_INFESTATION_HEARTS=Identifier.of(DefianceClient.MOD_ID,"textures/gui/hearts/crystal_infestation_hearts.png");
     @Inject(method = "drawHeart", at = @At("HEAD"), cancellable = true)
     private void drawEffectHeart(DrawContext ctx,InGameHud.HeartType type,int x,int y,boolean hardcore,boolean blinking,boolean half,CallbackInfo info){
-        if (!blinking && type == InGameHud.HeartType.NORMAL && MinecraftClient.getInstance().cameraEntity instanceof PlayerEntity player && (player.hasStatusEffect(ModEffects.DARKENING) || player.hasStatusEffect(ModEffects.HALFSHADE_POISONING) || player.hasStatusEffect(ModEffects.CRYSTAL_INFESTATION))){
+        if (!blinking && MinecraftClient.getInstance().cameraEntity instanceof PlayerEntity player && (player.hasStatusEffect(ModEffects.DARKENING) || player.hasStatusEffect(ModEffects.HALFSHADE_POISONING) || player.hasStatusEffect(ModEffects.CRYSTAL_INFESTATION))){
             Identifier heartTexture = null;
             boolean hasCrystalInfestation = (player.hasStatusEffect(ModEffects.CRYSTAL_INFESTATION));
             // Determine which texture to use based on the effect
@@ -45,7 +45,11 @@ public abstract class StatusEffectHearts {
                 if (hasCrystalInfestation) {
                     heartTexture = CRYSTAL_INFESTATION_HEARTS;
                 }
+                if (heartTexture == null) {
+                    return;
+                };
                 ctx.drawTexture(RenderLayer::getGuiTextured,heartTexture,x,y,18.0F,0.0F,9,9,27,9);
+                info.cancel();
             };
         };
     };

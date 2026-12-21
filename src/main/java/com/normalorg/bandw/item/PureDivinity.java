@@ -1,6 +1,8 @@
 package com.normalorg.bandw.item;
 
 import com.normalorg.bandw.sound.ModSounds;
+import com.normalorg.bandw.entity.custom.CustomEntities;
+import com.normalorg.bandw.entity.custom.DivinityCrosshairEntity;
 import com.normalorg.bandw.entity.damage.ModDamageSources;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.sound.SoundEvents;
@@ -19,13 +21,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.Formatting;
 import net.minecraft.text.Text;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 import java.util.List;
 
 public class PureDivinity extends ItemWithKillEffect {
-    private ScheduledExecutorService timed_effect_executor;
     private int timeSinceLastSoundPlayed=0;
     private int timeBetweenSoundsTicks=10000;
     public PureDivinity(Settings settings) {
@@ -78,20 +76,13 @@ public class PureDivinity extends ItemWithKillEffect {
     public void onKill(LivingEntity target, LivingEntity attacker) {
         if (attacker.getWorld() instanceof ServerWorld world) {
             target.setHealth(target.getMaxHealth());
-            // Temporary system for delay, it will be replaced with an entity soon
-            if (this.timed_effect_executor != null && !this.timed_effect_executor.isShutdown()) {
-                this.timed_effect_executor.shutdown();
-            };
-            this.timed_effect_executor=Executors.newSingleThreadScheduledExecutor(); // little more safe than a random new thread
-            this.timed_effect_executor.schedule(() -> {
-                DamageSource damageSource=new DamageSource(world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.PURE_DIVINITY_STRIKE.getValue()).get());
-                BlockPos pos=target.getBlockPos();
-                LightningEntity bolt=new LightningEntity(EntityType.LIGHTNING_BOLT,world);
-                bolt.refreshPositionAfterTeleport(Vec3d.ofBottomCenter(pos));
-                world.spawnEntity(bolt);
-                target.damage(world,damageSource,target.getMaxHealth());
-                this.timed_effect_executor.shutdown();
-            },(long) 500,TimeUnit.MILLISECONDS);
+            DamageSource damageSource=new DamageSource(world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.PURE_DIVINITY_STRIKE.getValue()).get());
+            BlockPos pos=target.getBlockPos();
+            DivinityCrosshairEntity bolt=new DivinityCrosshairEntity(CustomEntities.DIVINITY_CROSSHAIR,world);
+            bolt.refreshPositionAfterTeleport(Vec3d.ofBottomCenter(pos));
+            bolt.setInvulnerable(true);
+            world.spawnEntity(bolt);
+            bolt.setAttackTarget(target, damageSource);
         };
         super.onKill(target, attacker);
     };

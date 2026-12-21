@@ -2,10 +2,7 @@ package com.normalorg.bandw.client.render.block.entity;
 
 import com.normalorg.bandw.client.DefianceClient;
 import com.normalorg.bandw.block.entity.ShieldBlockEntity;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.render.block.entity.BlockEntityRenderer;
-import net.minecraft.client.render.block.entity.BlockEntityRenderDispatcher;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.render.VertexConsumer;
@@ -15,8 +12,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.util.math.MathHelper;
-import com.mojang.blaze3d.systems.RenderSystem;
 public class ShieldBlockEntityRenderer implements BlockEntityRenderer<ShieldBlockEntity> {
     private static final Identifier TEXTURE = Identifier.of(DefianceClient.MOD_ID,"textures/block/shield.png");
     public ShieldBlockEntityRenderer(BlockEntityRendererFactory.Context context) {
@@ -30,10 +25,9 @@ public class ShieldBlockEntityRenderer implements BlockEntityRenderer<ShieldBloc
         Vec3d camPos = MinecraftClient.getInstance().gameRenderer.getCamera().getPos();
         double distance = camPos.distanceTo(pos);
         float size = entity.getShield().getSize();
-        // Set a custom render distance (e.g., 256 blocks)
         if (distance > (double) size * 2.0d) {
             matrices.pop();
-            return; // Exit if shield is beyond set render distance
+            return;
         };
         matrices.scale(size, size, size);
         renderCube(matrices, vertexConsumers, light, overlay, TEXTURE, size);

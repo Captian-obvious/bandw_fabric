@@ -3,8 +3,6 @@ package com.normalorg.bandw.entity;
 import com.normalorg.bandw.Defiance;
 import com.normalorg.bandw.entity.custom.CustomEntityAttributes;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
-import net.minecraft.entity.attribute.DefaultAttributeContainer;
-import net.minecraft.entity.attribute.EntityAttributes;
 
 public class ModEntityAttributes {
     public static void registerAttributes() {
