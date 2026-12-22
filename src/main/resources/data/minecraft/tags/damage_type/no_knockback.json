@@ -1,4 +1,11 @@
 {
     "replace": false,
-    "values": ["bandw:darkened","bandw:crystal_infestation"]
+    "values": [
+        "bandw:darkened",
+        "bandw:crystal_infestation",
+        "bandw:severing_strike",
+        "bandw:nonsevering_strike",
+        "bandw:pure_divinity_strike",
+        "bandw:casshen_beam"
+    ]
 }
