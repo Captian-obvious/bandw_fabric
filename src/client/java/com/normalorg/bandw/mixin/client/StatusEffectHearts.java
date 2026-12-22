@@ -27,7 +27,6 @@ public abstract class StatusEffectHearts {
         if (!blinking && MinecraftClient.getInstance().cameraEntity instanceof PlayerEntity player && (player.hasStatusEffect(ModEffects.DARKENING) || player.hasStatusEffect(ModEffects.HALFSHADE_POISONING) || player.hasStatusEffect(ModEffects.CRYSTAL_INFESTATION))){
             Identifier heartTexture = null;
             boolean hasCrystalInfestation = (player.hasStatusEffect(ModEffects.CRYSTAL_INFESTATION));
-            // Determine which texture to use based on the effect
             if (type == InGameHud.HeartType.NORMAL) {
                 if (player.hasStatusEffect(ModEffects.DARKENING)) {
                     heartTexture = DARKENING_HEARTS;
