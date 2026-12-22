@@ -1,0 +1,16 @@
+package com.superduperdev2.bandw.world.dimension;
+
+// Imports
+import com.superduperdev2.bandw.Defiance;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.util.Identifier;
+import net.minecraft.world.dimension.DimensionType;
+//
+
+public class ModDimensionTypes {
+    public static final RegistryKey<DimensionType> THE_VOID_TYPE=RegistryKey.of(RegistryKeys.DIMENSION_TYPE,Identifier.of(Defiance.MOD_ID,"the_void_type"));
+    public static void registerDimensionTypes(){
+        Defiance.LOGGER.info("Registering dimension types for " + Defiance.MOD_ID);
+    };
+};

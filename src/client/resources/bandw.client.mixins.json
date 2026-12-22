@@ -1,6 +1,6 @@
 {
     "required": true,
-    "package": "com.normalorg.bandw.mixin.client",
+    "package": "com.superduperdev2.bandw.mixin.client",
     "compatibilityLevel": "JAVA_21",
     "client": [
         "StatusEffectHearts",

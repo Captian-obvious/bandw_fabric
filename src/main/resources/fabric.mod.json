@@ -8,7 +8,7 @@
     "Superduperdev2/Captian-obvious","GuardianGabe811"
   ],
   "contact": {
-    "homepage": "https://normalorg.com",
+    "homepage": "https://superduperdev2.com",
     "sources": "https://github.com/Captian-obvious/bandw_fabric"
   },
   "license": "CCO",
@@ -16,10 +16,10 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.normalorg.bandw.Defiance"
+      "com.superduperdev2.bandw.Defiance"
     ],
     "client": [
-      "com.normalorg.bandw.client.DefianceClient"
+      "com.superduperdev2.bandw.client.DefianceClient"
     ]
   },
   "mixins": [

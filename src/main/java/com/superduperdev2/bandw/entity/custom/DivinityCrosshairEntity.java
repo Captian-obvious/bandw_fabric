@@ -1,0 +1,73 @@
+package com.superduperdev2.bandw.entity.custom;
+
+import net.minecraft.entity.AnimationState;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.attribute.DefaultAttributeContainer;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.mob.HostileEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.world.World;
+
+public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, lets us do things like spam damage
+    public final AnimationState animationState = new AnimationState();
+    private int despawnTime=160;
+    public boolean isSpawning = true;
+    public boolean hasAttacked = false;
+    public boolean isDespawning = false;
+    private int attackDelay=10;
+    private LivingEntity target;
+    private DamageSource attackDamageSource;
+    public DivinityCrosshairEntity(EntityType<? extends HostileEntity> entityType, World world) {
+        super(entityType, world);
+    };
+    public static DefaultAttributeContainer.Builder createDivinityCrosshairAttributes() {
+        return HostileEntity.createHostileAttributes()
+            .add(EntityAttributes.MAX_HEALTH, 40.0D)
+            .add(EntityAttributes.MOVEMENT_SPEED, 0.0D)
+            .add(EntityAttributes.KNOCKBACK_RESISTANCE, 1.0D);
+    };
+
+    public void setAttackTarget(LivingEntity target, DamageSource source) {
+        this.target = target;
+        this.attackDamageSource = source;
+    };
+    
+    @Override
+    public void tick() {
+        super.tick();
+        if (age==1 && this.isSpawning) {
+            this.animationState.start(age);
+        }
+        if (age==this.despawnTime-100) {
+            this.animationState.stop();
+            this.isSpawning = false;
+            this.hasAttacked = false;
+            this.isDespawning = true;
+            this.animationState.start(age);
+        }
+        if (age>=this.despawnTime) {
+            this.discard();
+        }
+        if (age>=this.attackDelay) {
+            if (!this.hasAttacked) {
+                this.animationState.stop();
+                this.isSpawning = false;
+                this.isDespawning = false;
+                this.hasAttacked = true;
+                this.animationState.start(age);
+            }
+            if (this.getWorld().isClient()) {
+                return;
+            }
+            if (this.target != null && this.target.isAlive()) {
+                this.target.damage(
+                    (ServerWorld) this.getWorld(),
+                    this.attackDamageSource,
+                    this.target.getMaxHealth()
+                );
+            };
+        };
+    };
+};
