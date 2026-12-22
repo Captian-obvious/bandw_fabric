@@ -85,7 +85,7 @@
                 },
                 {
                     "type": "minecraft:item",
-                    "name": "bandw:light_iron",
+                    "name": "bandw:light_iron_ingot",
                     "weight": 40,
                     "functions": [
                         {
