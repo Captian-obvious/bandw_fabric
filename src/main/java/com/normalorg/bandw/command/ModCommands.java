@@ -1,7 +1,6 @@
 package com.normalorg.bandw.command;
 
 import com.normalorg.bandw.Defiance;
-import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.server.command.ServerCommandSource;
 
