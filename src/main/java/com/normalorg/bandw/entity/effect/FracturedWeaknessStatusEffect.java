@@ -5,8 +5,8 @@ import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.server.world.ServerWorld;
 
-public class FracturedWeakness extends StatusEffect {
-    public FracturedWeakness(StatusEffectCategory category, int color) {
+public class FracturedWeaknessStatusEffect extends StatusEffect {
+    public FracturedWeaknessStatusEffect(StatusEffectCategory category, int color) {
         super(category,color);
     };
     // Override methods to define the custom effect behavior
