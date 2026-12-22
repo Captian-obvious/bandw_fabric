@@ -11,21 +11,21 @@ import net.minecraft.client.model.ModelPart;
 import net.minecraft.client.model.Dilation;
 
 public class LaserTurretEntityModel extends EntityModel<LaserTurretEntityRenderState> {
-    private ModelPart base;
-	private ModelPart joint;
-	private ModelPart upperjoint;
-	private ModelPart conechen;
-	private ModelPart gun;
-	private ModelPart barrel;
+    // private ModelPart base;
+	// private ModelPart joint;
+	// private ModelPart upperjoint;
+	// private ModelPart conechen;
+	// private ModelPart gun;
+	// private ModelPart barrel;
 	
 	public LaserTurretEntityModel(ModelPart root) {
 		super(root);
-		this.base = root.getChild("base");
-		this.joint = this.base.getChild("joint");
-		this.upperjoint = this.joint.getChild("upperjoint");
-		this.conechen = this.upperjoint.getChild("conechen");
-		this.gun = this.conechen.getChild("gun");
-		this.barrel = this.gun.getChild("barrel");
+		// this.base = root.getChild("base");
+		// this.joint = this.base.getChild("joint");
+		// this.upperjoint = this.joint.getChild("upperjoint");
+		// this.conechen = this.upperjoint.getChild("conechen");
+		// this.gun = this.conechen.getChild("gun");
+		// this.barrel = this.gun.getChild("barrel");
 	};
 	public static TexturedModelData getTexturedModelData() {
 		ModelData modelData = new ModelData();
