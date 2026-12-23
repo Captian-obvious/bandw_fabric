@@ -53,10 +53,8 @@ public class Defiance implements ModInitializer {
         ModComponents.registerComponents();
         ModDamageSources.registerDamageSources();
         ModEntities.registerEntities();
-        // and so it begins!
         ModDimensions.registerDimensions();
         ModDimensionTypes.registerDimensionTypes();
-        // (dimensions registered)
         ModItems.registerItems();
         ModPotions.registerPotions();
         ModEffects.registerEffects();
