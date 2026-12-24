@@ -14,7 +14,6 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.item.Item;
-import net.minecraft.item.SwordItem;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -25,12 +24,6 @@ import java.util.function.Function;
 
 public class ModItems {
     //public static final ToolMaterial INFINITE_SORROW_MATERIAL=new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL,455,5.0F,1.5F,22);
-    public static final RegistryKey<ItemGroup> bandw_items_group_key=RegistryKey.of(Registries.ITEM_GROUP.getKey(),Identifier.of(Defiance.MOD_ID, "bandw_items"));
-    public static final ItemGroup bandw_items_group=FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.DARK_BONE)).displayName(Text.translatable("itemGroup.bandw_items")).build();
-    public static final RegistryKey<ItemGroup> bandw_blocks_group_key=RegistryKey.of(Registries.ITEM_GROUP.getKey(),Identifier.of(Defiance.MOD_ID, "bandw_blocks"));
-    public static final ItemGroup bandw_blocks_group=FabricItemGroup.builder().icon(() -> new ItemStack(ModBlocks.CORRUPTED_GRASS_BLOCK.asItem())).displayName(Text.translatable("itemGroup.bandw_blocks")).build();
-    public static final RegistryKey<ItemGroup> bandw_tec_group_key=RegistryKey.of(Registries.ITEM_GROUP.getKey(),Identifier.of(Defiance.MOD_ID, "bandw_tec"));
-    public static final ItemGroup bandw_tec_group=FabricItemGroup.builder().icon(() -> new ItemStack(TecItems.TEC_DUST)).displayName(Text.translatable("itemGroup.bandw_tec")).build();
     public static final Item PURE_DIVINITY=register("pure_divinity",PureDivinity::new,new Item.Settings().maxCount(1));
     public static final Item HALFSHADE_STICK=register("halfshade_stick", Item::new, new Item.Settings().maxCount(64));
     public static final Item LIGHT_STICK=register("light_stick", Item::new, new Item.Settings().maxCount(64));
@@ -41,15 +34,15 @@ public class ModItems {
     public static final Item RAW_LIGHT_ORE=register("raw_light_ore", Item::new, new Item.Settings().maxCount(64));
     public static final Item BURNT_FLESH=register("dark_rotten_flesh",Item::new,new Item.Settings()
         .maxCount(64)
-        .food(new FoodComponent.Builder().nutrition(2).saturationModifier(2.0f).build())
+        .food(new FoodComponent.Builder().nutrition(2).saturationModifier(0.5f).build())
     );
     public static final Item WORM_MEAT=register("worm_meat",WormMeat::new,new Item.Settings()
         .maxCount(64)
-        .food(new FoodComponent.Builder().nutrition(5).saturationModifier(10.0f).build())
+        .food(new FoodComponent.Builder().nutrition(5).saturationModifier(1.0f).build())
     );
     public static final Item COOKED_WORM_MEAT=register("cooked_worm_meat",Item::new,new Item.Settings()
         .maxCount(64)
-        .food(new FoodComponent.Builder().nutrition(8).saturationModifier(15.0f).build())
+        .food(new FoodComponent.Builder().nutrition(8).saturationModifier(1.5f).build())
     );
     public static final Item DARK_BONE=register("dark_bone", Item::new, new Item.Settings().maxCount(64));
     public static final Item DARK_SPIDER_EYE=register("dark_spider_eye", Item::new, new Item.Settings().maxCount(63));
@@ -67,17 +60,23 @@ public class ModItems {
     public static final Item KYPERITE_BOW=register("kyperite_bow",KyperiteBow::new,new Item.Settings().maxCount(1).enchantable(1));
     public static final Item DARK_ENDER_PEARL=register("dark_ender_pearl",DarkEnderPearl::new,new Item.Settings().maxCount(1));
     public static final RegistryKey<Item> BLADE_OF_INFINITE_SORROW_KEY=keyOfItem("blade_of_infinite_sorrow");
-    public static final SwordItem BLADE_OF_INFINITE_SORROW=new BladeOfInfiniteSorrow(ToolMaterial.DIAMOND, 15, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_INFINITE_SORROW_KEY));
+    public static final Item BLADE_OF_INFINITE_SORROW=register(new BladeOfInfiniteSorrow(ToolMaterial.DIAMOND, 15, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_INFINITE_SORROW_KEY)), BLADE_OF_INFINITE_SORROW_KEY);
     public static final RegistryKey<Item> HALFSHADE_BLADE_KEY=keyOfItem("halfshade_blade");
-    public static final SwordItem HALFSHADE_BLADE=new HalfshadeBlade(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(HALFSHADE_BLADE_KEY));
+    public static final Item HALFSHADE_BLADE=register(new HalfshadeBlade(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(HALFSHADE_BLADE_KEY)), HALFSHADE_BLADE_KEY);
     public static final RegistryKey<Item> BLADE_OF_LIGHT_KEY=keyOfItem("blade_of_light");
-    public static final SwordItem BLADE_OF_LIGHT=new BladeOfLight(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_LIGHT_KEY));
+    public static final Item BLADE_OF_LIGHT=register(new BladeOfLight(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_LIGHT_KEY)), BLADE_OF_LIGHT_KEY);
     public static final RegistryKey<Item> BLADE_OF_DARKNESS_KEY=keyOfItem("blade_of_darkness");
-    public static final SwordItem BLADE_OF_DARKNESS=new BladeOfDarkness(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_DARKNESS_KEY));
+    public static final Item BLADE_OF_DARKNESS=register(new BladeOfDarkness(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_DARKNESS_KEY)), BLADE_OF_DARKNESS_KEY);
     public static final RegistryKey<Item> BLADE_OF_KARMA_KEY=keyOfItem("blade_of_karma");
-    public static final SwordItem BLADE_OF_KARMA=new BladeOfKarma(ToolMaterial.DIAMOND, 10, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_KARMA_KEY));
+    public static final Item BLADE_OF_KARMA=register(new BladeOfKarma(ToolMaterial.DIAMOND, 10, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_KARMA_KEY)), BLADE_OF_KARMA_KEY);
     public static final RegistryKey<Item> CASSHEN_KEY=keyOfItem("casshen");
-    public static final SwordItem CASSHEN=new Casshen(ToolMaterial.DIAMOND, 10, -2.4F, new Item.Settings().enchantable(10).component(ModComponents.CHARGE_COMPONENT, 0).registryKey(CASSHEN_KEY));
+    public static final Item CASSHEN=register(new Casshen(ToolMaterial.DIAMOND, 10, -2.4F, new Item.Settings().enchantable(10).component(ModComponents.CHARGE_COMPONENT, 0).registryKey(CASSHEN_KEY)), CASSHEN_KEY);
+    public static final RegistryKey<ItemGroup> bandw_items_group_key=keyOfItemGroup("bandw_items");
+    public static final ItemGroup bandw_items_group=FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.DARK_BONE)).displayName(Text.translatable("itemGroup.bandw_items")).build();
+    public static final RegistryKey<ItemGroup> bandw_blocks_group_key=keyOfItemGroup("bandw_blocks");
+    public static final ItemGroup bandw_blocks_group=FabricItemGroup.builder().icon(() -> new ItemStack(ModBlocks.CORRUPTED_GRASS_BLOCK.asItem())).displayName(Text.translatable("itemGroup.bandw_blocks")).build();
+    public static final RegistryKey<ItemGroup> bandw_tec_group_key=keyOfItemGroup("bandw_tec");
+    public static final ItemGroup bandw_tec_group=FabricItemGroup.builder().icon(() -> new ItemStack(TecItems.TEC_DUST)).displayName(Text.translatable("itemGroup.bandw_tec")).build();
     public static void initialize(){
         System.out.println("Mod Items Initialized!");
         registerItems();
@@ -88,24 +87,20 @@ public class ModItems {
     private static RegistryKey<ItemGroup> keyOfItemGroup(String name){
         return RegistryKey.of(Registries.ITEM_GROUP.getKey(), Identifier.of(Defiance.MOD_ID, name));
     };
-    public static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
-        // Create the item key.
-        RegistryKey<Item> itemKey=RegistryKey.of(RegistryKeys.ITEM,Identifier.of(Defiance.MOD_ID,name));
-        // Create the item instance.
+    private static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
+        RegistryKey<Item> itemKey=keyOfItem(name);
         Item item=itemFactory.apply(settings.registryKey(itemKey));
-        // Register the item.
-        Registry.register(Registries.ITEM,itemKey,item);
-        return item;
+        return Registry.register(Registries.ITEM,itemKey,item);
     };
-    public static ItemGroup registerItemGroup(String name,Item iconItem,Text displayName) {
-        RegistryKey<ItemGroup> key=keyOfItemGroup("bandw_tec");
-        ItemGroup group=FabricItemGroup.builder()
-            .icon(() -> new ItemStack(iconItem))
-            .displayName(displayName)
-            .build();
-        return Registry.register(Registries.ITEM_GROUP,key,group);
-    };
-    public static Item register(Item item,RegistryKey<Item> key){
+    // private static ItemGroup registerItemGroup(String name,Item iconItem,Text displayName) {
+    //     RegistryKey<ItemGroup> key=keyOfItemGroup("bandw_tec");
+    //     ItemGroup group=FabricItemGroup.builder()
+    //         .icon(() -> new ItemStack(iconItem))
+    //         .displayName(displayName)
+    //         .build();
+    //     return Registry.register(Registries.ITEM_GROUP,key,group);
+    // };
+    private static Item register(Item item,RegistryKey<Item> key){
         return Registry.register(Registries.ITEM,key,item);
     };
     public static void registerItems(){
@@ -113,12 +108,6 @@ public class ModItems {
         Registry.register(Registries.ITEM_GROUP,bandw_items_group_key,bandw_items_group);
         Registry.register(Registries.ITEM_GROUP,bandw_blocks_group_key,bandw_blocks_group);
         Registry.register(Registries.ITEM_GROUP,bandw_tec_group_key,bandw_tec_group);
-        register(BLADE_OF_INFINITE_SORROW,BLADE_OF_INFINITE_SORROW_KEY);
-        register(CASSHEN,CASSHEN_KEY);
-        register(BLADE_OF_KARMA,BLADE_OF_KARMA_KEY);
-        register(BLADE_OF_LIGHT,BLADE_OF_LIGHT_KEY);
-        register(BLADE_OF_DARKNESS,BLADE_OF_DARKNESS_KEY);
-        register(HALFSHADE_BLADE,HALFSHADE_BLADE_KEY);
         TecItems.registerTecItems();
         MagicItems.registerMagicItems();
         Defiance.LOGGER.info("Registering Item Group Contents for " + Defiance.MOD_ID);

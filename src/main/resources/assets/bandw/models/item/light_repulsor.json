@@ -1,5 +1,5 @@
 {
-    "parent": "minecraft:item/bow",
+    "parent": "minecraft:item/handheld",
     "textures": {
         "layer0": "bandw:item/light_repulsor"
     },
@@ -10,5 +10,23 @@
         { "predicate": { "pulling": 1, "pull": 0.5 }, "model": "bandw:item/light_repulsor_charging_2" },
         { "predicate": { "pulling": 1, "pull": 0.75 }, "model": "bandw:item/light_repulsor_charging_3" },
         { "predicate": { "pulling": 1, "pull": 1 }, "model": "bandw:item/light_repulsor_charging_4" }
-    ]
+    ],
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [-103, 90, 60],
+            "translation": [0, 3.25, -4.25]
+        },
+        "thirdperson_lefthand": {
+            "rotation": [-45, -90, 0],
+            "translation": [0, 3.25, -4.75]
+        },
+        "firstperson_righthand": {
+            "rotation": [100, 90, -130],
+            "translation": [0, 4.5, 0.5]
+        },
+        "firstperson_lefthand": {
+            "rotation": [50, -90, 77],
+            "translation": [0, 4.25, 0]
+        }
+    }
 }

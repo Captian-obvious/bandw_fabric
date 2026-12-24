@@ -1,6 +1,8 @@
 package com.superduperdev2.bandw.item.tec;
 
 //h
+import com.superduperdev2.bandw.sound.ModSounds;
+import net.minecraft.sound.SoundCategory;
 import net.minecraft.item.BowItem;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.entity.LivingEntity;
@@ -27,6 +29,7 @@ public class LightRepulsor extends BowItem {
     };
     @Override
     public boolean onStoppedUsing(ItemStack stack, World world, LivingEntity user, int remainingUseTicks){
+        world.playSound(null, user.getX(), user.getY(), user.getZ(), ModSounds.LIGHT_REPULSOR_FIRE, SoundCategory.PLAYERS, 1.0F, 1.0F);
         return super.onStoppedUsing(stack, world, user, remainingUseTicks);
     };
     @Override
