@@ -24,14 +24,14 @@ public class DivinityCrosshairEntityModel extends EntityModel<DivinityCrosshairE
     @Override
     public void setAngles(DivinityCrosshairEntityRenderState state) {
         super.setAngles(state);
-		if (state.animationState != null){
-            if (state.isSpawning) {
-                this.animate(state.animationState,DivinityCrosshairEntityAnimations.SPAWN, state.age);
-            }else if (state.hasAttacked) {
-                this.animate(state.animationState,DivinityCrosshairEntityAnimations.ATTACK, state.age);
-            }else {
-                this.animate(state.animationState,DivinityCrosshairEntityAnimations.DESPAWN, state.age);
-            }
+		if (state.spawnAnimationState != null && state.isSpawning) {
+            this.animate(state.spawnAnimationState,DivinityCrosshairEntityAnimations.SPAWN, state.age);
+        }
+        if (state.despawnAnimationState != null && state.isDespawning) {
+            this.animate(state.despawnAnimationState,DivinityCrosshairEntityAnimations.DESPAWN, state.age);
+        }
+        if (state.attackAnimationState != null && state.hasAttacked) {
+            this.animate(state.attackAnimationState,DivinityCrosshairEntityAnimations.ATTACK, state.age);
         }
     }
 }

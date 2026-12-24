@@ -27,7 +27,9 @@ public class DivinityCrosshairEntityRenderer extends MobEntityRenderer<DivinityC
     @Override
     public void updateRenderState(DivinityCrosshairEntity entity, DivinityCrosshairEntityRenderState state, float tickDelta) {
         super.updateRenderState(entity, state, tickDelta);
-        state.animationState = entity.animationState;
+        state.spawnAnimationState = entity.spawnAnimationState;
+        state.despawnAnimationState = entity.despawnAnimationState;
+        state.attackAnimationState = entity.attackAnimationState;
         state.isSpawning = entity.isSpawning;
         state.hasAttacked = entity.hasAttacked;
         state.isDespawning = entity.isDespawning;

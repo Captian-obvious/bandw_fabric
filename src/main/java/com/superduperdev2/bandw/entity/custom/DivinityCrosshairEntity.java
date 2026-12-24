@@ -11,7 +11,9 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 
 public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, lets us do things like spam damage
-    public final AnimationState animationState = new AnimationState();
+    public final AnimationState spawnAnimationState = new AnimationState();
+    public final AnimationState despawnAnimationState = new AnimationState();
+    public final AnimationState attackAnimationState = new AnimationState();
     private int despawnTime=160;
     public boolean isSpawning = true;
     public boolean hasAttacked = false;
@@ -38,25 +40,25 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
     public void tick() {
         super.tick();
         if (age==1 && this.isSpawning) {
-            this.animationState.start(age);
+            this.spawnAnimationState.start(age);
         }
         if (age==this.despawnTime-100) {
-            this.animationState.stop();
+            this.spawnAnimationState.stop();
             this.isSpawning = false;
             this.hasAttacked = false;
             this.isDespawning = true;
-            this.animationState.start(age);
+            this.despawnAnimationState.start(age);
         }
         if (age>=this.despawnTime) {
             this.discard();
         }
         if (age>=this.attackDelay) {
             if (!this.hasAttacked) {
-                this.animationState.stop();
+                this.spawnAnimationState.stop();
                 this.isSpawning = false;
                 this.isDespawning = false;
                 this.hasAttacked = true;
-                this.animationState.start(age);
+                this.attackAnimationState.start(age);
             }
             if (this.getWorld().isClient()) {
                 return;

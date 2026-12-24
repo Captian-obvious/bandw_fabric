@@ -4,7 +4,9 @@ import net.minecraft.client.render.entity.state.LivingEntityRenderState;
 import net.minecraft.entity.AnimationState;
 
 public class DivinityCrosshairEntityRenderState extends LivingEntityRenderState {
-    public AnimationState animationState;
+    public AnimationState spawnAnimationState;
+    public AnimationState despawnAnimationState;
+    public AnimationState attackAnimationState;
     public boolean isSpawning;
     public boolean hasAttacked;
     public boolean isDespawning;
