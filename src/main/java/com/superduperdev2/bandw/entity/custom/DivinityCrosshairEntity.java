@@ -59,7 +59,6 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
     public void tick() {
         super.tick();
         if (!this.getWorld().isClient() && this.target != null && this.target.isAlive()) {
-            // Freeze the target's movement and rotation
             this.target.setYaw(0.0F);
             this.target.setPitch(0.0F);
             this.target.setHeadYaw(0.0F);
@@ -98,7 +97,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
                     );
                 }
             };
-        } else if (age>=this.despawnTime-40 && age<this.despawnTime) {
+        } else if (age>=this.despawnTime-40 && age<this.despawnTime && !this.isDespawning) {
             this.spawnAnimationState.stop();
             this.attackAnimationState.stop();
             this.isSpawning = false;
