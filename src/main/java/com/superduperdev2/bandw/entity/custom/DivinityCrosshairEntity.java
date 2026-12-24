@@ -2,6 +2,7 @@ package com.superduperdev2.bandw.entity.custom;
 
 import net.minecraft.entity.AnimationState;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
@@ -46,11 +47,19 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
         return false;
     };
     @Override
+    public boolean isCollidable() {
+        return false;
+    };
+    @Override
+    public void pushAwayFrom(Entity entity) {
+    };
+    @Override
     public void tick() {
         super.tick();
         if (!this.getWorld().isClient() && this.target != null && this.target.isAlive()) {
             // Freeze the target's movement and rotation
-            this.target.rotate(0.0F, 0.0F);
+            this.target.setYaw(0.0F);
+            this.target.setPitch(0.0F);
             this.target.setHeadYaw(0.0F);
             this.target.setJumping(false);
             this.target.setVelocity(0.0D, 0.0D, 0.0D);
@@ -59,6 +68,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
             this.target.setSneaking(false);
             this.target.setSwimming(false);
             this.target.setPosition(this.getBlockX(), this.getBlockY(), this.getBlockZ());
+            this.target.setMovementSpeed(0.0F);
         };
         if (age==1 && this.isSpawning) {
             this.spawnAnimationState.start(age);
@@ -73,7 +83,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
         if (age>=this.despawnTime) {
             this.discard();
         }
-        if (age>=this.attackDelay) {
+        if (age>=this.attackDelay && !this.isDespawning) {
             if (!this.hasAttacked) {
                 this.spawnAnimationState.stop();
                 this.isSpawning = false;
