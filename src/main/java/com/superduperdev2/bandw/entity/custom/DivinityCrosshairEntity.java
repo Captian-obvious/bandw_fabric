@@ -1,5 +1,7 @@
 package com.superduperdev2.bandw.entity.custom;
 
+import com.superduperdev2.bandw.entity.damage.ModDamageSources;
+
 import net.minecraft.entity.AnimationState;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
@@ -8,20 +10,21 @@ import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.HostileEntity;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, lets us do things like spam damage
     public final AnimationState spawnAnimationState = new AnimationState();
     public final AnimationState despawnAnimationState = new AnimationState();
     public final AnimationState attackAnimationState = new AnimationState();
-    private int despawnTime=160;
+    private int despawnTime=80;
     public boolean isSpawning = true;
     public boolean hasAttacked = false;
     public boolean isDespawning = false;
     private int attackDelay=20;
     private LivingEntity target;
-    private DamageSource attackDamageSource;
     public DivinityCrosshairEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
         this.setNoGravity(true);
@@ -34,9 +37,8 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
             .add(EntityAttributes.KNOCKBACK_RESISTANCE, 1.0D);
     };
 
-    public void setAttackTarget(LivingEntity target, DamageSource source) {
+    public void setAttackTarget(LivingEntity target) {
         this.target = target;
-        this.attackDamageSource = source;
     };
     @Override
     protected boolean isDisallowedInPeaceful() {
@@ -67,13 +69,13 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
             this.target.setNoDrag(true);
             this.target.setSneaking(false);
             this.target.setSwimming(false);
-            this.target.setPosition(this.getBlockX(), this.getBlockY(), this.getBlockZ());
+            this.target.setPosition(Vec3d.ofBottomCenter(this.getBlockPos()));
             this.target.setMovementSpeed(0.0F);
         };
         if (age==1 && this.isSpawning) {
             this.spawnAnimationState.start(age);
         }
-        if (age==this.despawnTime-100) {
+        if (age==this.despawnTime-40) {
             this.spawnAnimationState.stop();
             this.isSpawning = false;
             this.hasAttacked = false;
@@ -83,7 +85,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
         if (age>=this.despawnTime) {
             this.discard();
         }
-        if (age>=this.attackDelay && !this.isDespawning) {
+        if (age>=this.attackDelay) {
             if (!this.hasAttacked) {
                 this.spawnAnimationState.stop();
                 this.isSpawning = false;
@@ -91,13 +93,22 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
                 this.hasAttacked = true;
                 this.attackAnimationState.start(age);
             }
-            if (!this.getWorld().isClient() && this.target != null && this.target.isAlive()) {
-                this.target.damage(
-                    (ServerWorld) this.getWorld(),
-                    this.attackDamageSource,
-                    this.target.getMaxHealth()
-                );
+            if (!this.getWorld().isClient()) {
+                ServerWorld world = (ServerWorld) this.getWorld();
+                DamageSource damageSource=new DamageSource(world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.PURE_DIVINITY_STRIKE.getValue()).get());
+                for (LivingEntity entity :  world.getEntitiesByClass(
+                    LivingEntity.class,
+                    this.getBoundingBox().expand(1.0D),
+                    entity -> entity.isAlive() && entity != this
+                )) {
+                    entity.timeUntilRegen = 0;
+                    entity.damage(
+                        world,
+                        damageSource,
+                        entity.getMaxHealth()
+                    );
+                }
             };
-        };
+        }
     };
 };

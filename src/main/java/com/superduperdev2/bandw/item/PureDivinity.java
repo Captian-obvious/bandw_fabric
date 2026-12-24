@@ -3,7 +3,6 @@ package com.superduperdev2.bandw.item;
 import com.superduperdev2.bandw.sound.ModSounds;
 import com.superduperdev2.bandw.entity.custom.CustomEntities;
 import com.superduperdev2.bandw.entity.custom.DivinityCrosshairEntity;
-import com.superduperdev2.bandw.entity.damage.ModDamageSources;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.sound.SoundCategory;
@@ -14,8 +13,6 @@ import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LightningEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.registry.RegistryKeys;
 import net.minecraft.world.World;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
@@ -76,13 +73,12 @@ public class PureDivinity extends ItemWithKillEffect {
     public void onKill(LivingEntity target, LivingEntity attacker) {
         if (attacker.getWorld() instanceof ServerWorld world) {
             target.setHealth(target.getMaxHealth());
-            DamageSource damageSource=new DamageSource(world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.PURE_DIVINITY_STRIKE.getValue()).get());
             BlockPos pos=target.getBlockPos();
             DivinityCrosshairEntity bolt=new DivinityCrosshairEntity(CustomEntities.DIVINITY_CROSSHAIR,world);
             bolt.refreshPositionAfterTeleport(Vec3d.ofBottomCenter(pos));
             bolt.setInvulnerable(true);
             world.spawnEntity(bolt);
-            bolt.setAttackTarget(target, damageSource);
+            bolt.setAttackTarget(target);
         };
         super.onKill(target, attacker);
     };
