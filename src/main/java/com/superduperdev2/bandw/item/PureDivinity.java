@@ -73,6 +73,7 @@ public class PureDivinity extends ItemWithKillEffect {
     public void onKill(LivingEntity target, LivingEntity attacker) {
         if (attacker.getWorld() instanceof ServerWorld world) {
             target.setHealth(target.getMaxHealth());
+            target.setOnGround(true);
             BlockPos pos=target.getBlockPos();
             DivinityCrosshairEntity bolt=new DivinityCrosshairEntity(CustomEntities.DIVINITY_CROSSHAIR,world);
             bolt.refreshPositionAfterTeleport(Vec3d.ofBottomCenter(pos));
