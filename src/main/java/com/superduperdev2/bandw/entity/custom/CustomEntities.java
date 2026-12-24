@@ -11,7 +11,7 @@ import net.minecraft.registry.RegistryKey;
 
 public class CustomEntities {
     public static final RegistryKey<EntityType<?>> DIVINITY_CROSSHAIR_KEY=RegistryKey.of(RegistryKeys.ENTITY_TYPE,Identifier.of(Defiance.MOD_ID,"divinty_crosshair"));
-    public static final EntityType<DivinityCrosshairEntity> DIVINITY_CROSSHAIR=Registry.register(Registries.ENTITY_TYPE,DIVINITY_CROSSHAIR_KEY,EntityType.Builder.create(DivinityCrosshairEntity::new,SpawnGroup.AMBIENT).dimensions(0.1f,0.1f).build(DIVINITY_CROSSHAIR_KEY));
+    public static final EntityType<DivinityCrosshairEntity> DIVINITY_CROSSHAIR=Registry.register(Registries.ENTITY_TYPE,DIVINITY_CROSSHAIR_KEY,EntityType.Builder.create(DivinityCrosshairEntity::new,SpawnGroup.AMBIENT).dimensions(0.05f,0.05f).build(DIVINITY_CROSSHAIR_KEY));
     public static void registerCustomEntities() {
         Defiance.LOGGER.info("Registering Custom Entities for " + Defiance.MOD_ID);
     };

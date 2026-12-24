@@ -18,11 +18,13 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
     public boolean isSpawning = true;
     public boolean hasAttacked = false;
     public boolean isDespawning = false;
-    private int attackDelay=10;
+    private int attackDelay=20;
     private LivingEntity target;
     private DamageSource attackDamageSource;
     public DivinityCrosshairEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
+        this.setNoGravity(true);
+        this.setNoDrag(true);
     };
     public static DefaultAttributeContainer.Builder createDivinityCrosshairAttributes() {
         return HostileEntity.createHostileAttributes()
@@ -35,10 +37,29 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
         this.target = target;
         this.attackDamageSource = source;
     };
-    
+    @Override
+    protected boolean isDisallowedInPeaceful() {
+        return false;
+    };
+    @Override
+    public boolean isPushable() {
+        return false;
+    };
     @Override
     public void tick() {
         super.tick();
+        if (!this.getWorld().isClient() && this.target != null && this.target.isAlive()) {
+            // Freeze the target's movement and rotation
+            this.target.rotate(0.0F, 0.0F);
+            this.target.setHeadYaw(0.0F);
+            this.target.setJumping(false);
+            this.target.setVelocity(0.0D, 0.0D, 0.0D);
+            this.target.setNoGravity(true);
+            this.target.setNoDrag(true);
+            this.target.setSneaking(false);
+            this.target.setSwimming(false);
+            this.target.setPosition(this.getBlockX(), this.getBlockY(), this.getBlockZ());
+        };
         if (age==1 && this.isSpawning) {
             this.spawnAnimationState.start(age);
         }
@@ -60,10 +81,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
                 this.hasAttacked = true;
                 this.attackAnimationState.start(age);
             }
-            if (this.getWorld().isClient()) {
-                return;
-            }
-            if (this.target != null && this.target.isAlive()) {
+            if (!this.getWorld().isClient() && this.target != null && this.target.isAlive()) {
                 this.target.damage(
                     (ServerWorld) this.getWorld(),
                     this.attackDamageSource,
