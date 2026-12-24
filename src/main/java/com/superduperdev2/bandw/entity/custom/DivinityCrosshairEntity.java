@@ -100,6 +100,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
             };
         } else if (age>=this.despawnTime-40 && age<this.despawnTime) {
             this.spawnAnimationState.stop();
+            this.attackAnimationState.stop();
             this.isSpawning = false;
             this.hasAttacked = false;
             this.isDespawning = true;
