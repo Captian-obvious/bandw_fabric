@@ -19,7 +19,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
     public final AnimationState spawnAnimationState = new AnimationState();
     public final AnimationState despawnAnimationState = new AnimationState();
     public final AnimationState attackAnimationState = new AnimationState();
-    private int despawnTime=80;
+    private int despawnTime=100;
     public boolean isSpawning = true;
     public boolean hasAttacked = false;
     public boolean isDespawning = false;
@@ -74,18 +74,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
         };
         if (age==1 && this.isSpawning) {
             this.spawnAnimationState.start(age);
-        }
-        if (age==this.despawnTime-40) {
-            this.spawnAnimationState.stop();
-            this.isSpawning = false;
-            this.hasAttacked = false;
-            this.isDespawning = true;
-            this.despawnAnimationState.start(age);
-        }
-        if (age>=this.despawnTime) {
-            this.discard();
-        }
-        if (age>=this.attackDelay) {
+        } else if (age>=this.attackDelay && age<this.despawnTime-40) {
             if (!this.hasAttacked) {
                 this.spawnAnimationState.stop();
                 this.isSpawning = false;
@@ -109,6 +98,14 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
                     );
                 }
             };
-        }
+        } else if (age>=this.despawnTime-40 && age<this.despawnTime) {
+            this.spawnAnimationState.stop();
+            this.isSpawning = false;
+            this.hasAttacked = false;
+            this.isDespawning = true;
+            this.despawnAnimationState.start(age);
+        } else if (age>=this.despawnTime) {
+            this.discard();
+        };
     };
 };
