@@ -45,17 +45,14 @@ public class PureDivinity extends ItemWithKillEffect {
         World world=entity.getWorld();
         if (!world.isClient() && world instanceof ServerWorld serverWorld){
             Vec3d pos=Vec3d.ofBottomCenter(entity.getBlockPos());
-            // dramtic explosion
-            float power=15.0F; // starting explosion power
+            float power=15.0F;
             for (int i=0;i<6;i++){
                 LightningEntity bolt=new LightningEntity(EntityType.LIGHTNING_BOLT,world);
                 bolt.refreshPositionAfterTeleport(pos);
                 world.spawnEntity(bolt);
-                //power+=3.0F;
             };
             serverWorld.createExplosion(entity,null,null,pos.getX(),pos.getY(),pos.getZ(),power,true,World.ExplosionSourceType.TNT);
-            //power=0.0F;
-            world.playSound(null,pos.getX(),pos.getY(),pos.getZ(),SoundEvents.BLOCK_BEACON_DEACTIVATE,SoundCategory.AMBIENT,1.0F,1.0F);
+            world.playSound(null,pos.getX(),pos.getY(),pos.getZ(),SoundEvents.BLOCK_BEACON_DEACTIVATE,SoundCategory.AMBIENT,10.0F,1.0F);
         };
         super.onItemEntityDestroyed(entity);
     };
