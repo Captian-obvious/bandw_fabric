@@ -33,8 +33,7 @@ public class RealityWarper extends Item {
                 if(effectAcc==0){
                     effectAcc++;
                     LivingEntity livingEntity=(LivingEntity) entity;
-                    // play the sound
-                    // hey Doctor4t, you found my secret signature - Superduperdev2
+                    // hey doctor4t, you found my secret signature - Superduperdev2
                     Vec3d pos=Vec3d.ofBottomCenter(livingEntity.getBlockPos());
                     world.playSound(null,pos.getX(),pos.getY(),pos.getZ(),ModSounds.REALITY_WARPER_HUM,SoundCategory.MASTER,0.25F,1.0F);
                 } else if(effectAcc>=effectDelay){
@@ -46,7 +45,7 @@ public class RealityWarper extends Item {
                 effectAcc=0;
             }
         };
-        super.inventoryTick(stack, world, entity, slot, selected); // call the superclass's method to retain default behavior
+        super.inventoryTick(stack, world, entity, slot, selected);
     };
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
@@ -74,7 +73,6 @@ public class RealityWarper extends Item {
                 targetWorld=world.getServer().getWorld(ModDimensions.THE_VOID);
             };
             if (targetWorld != null) {
-                //TeleportTarget teleportTarget = new TeleportTarget(targetWorld,entity.getPos(),TeleportTarget.NO_OP);
                 Set<PositionFlag> flags=Set.of(PositionFlag.X, PositionFlag.Y, PositionFlag.Z);
                 player.teleport(targetWorld,player.getX(),player.getY(),player.getZ(),flags,player.getYaw(),player.getPitch(),false);
                 player.sendMessage(Text.literal("You feel reality shift around you...").formatted(Formatting.GOLD,Formatting.ITALIC), false);

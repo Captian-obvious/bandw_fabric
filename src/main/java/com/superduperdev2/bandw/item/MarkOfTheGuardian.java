@@ -14,7 +14,7 @@ import net.minecraft.text.Text;
 import java.util.List;
 
 public class MarkOfTheGuardian extends Item {
-    int effectDelay=20; //delay in ticks before applying effect
+    int effectDelay=5;
     int effectAcc=0;
     public MarkOfTheGuardian(Settings settings){
         super(settings);
@@ -26,7 +26,6 @@ public class MarkOfTheGuardian extends Item {
                 effectAcc+=1;
                 LivingEntity livingEntity=(LivingEntity) entity;
                 if (!livingEntity.hasStatusEffect(StatusEffects.RESISTANCE)){
-                    // apply resistance to the player (they are immortal)
                     StatusEffectInstance instance = new StatusEffectInstance(StatusEffects.RESISTANCE,100,5,false,true,true);
                     boolean success=livingEntity.addStatusEffect(instance);
                     if (!success){

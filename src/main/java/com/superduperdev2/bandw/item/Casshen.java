@@ -34,13 +34,10 @@ public class Casshen extends SwordItemWithEffect {
     @Override
     public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (target != null && attacker != null) {
-            // Retrieve current charge value
             int currentCharge=this.getCharge(stack);
             if (currentCharge<30){
-                // Calculate new charge value (e.g., incrementing by 1 for each hit)
                 this.setCharge(stack,currentCharge + 5);
             }else{
-                // Trigger the explosion if charge is above or at 30
                 World world=target.getWorld();
                 // this.isLaserEnabled = stack.hasEnchantments() && stack.getEnchantmentLevel(ModEnchantments.SUNDERBEAM) > 0;
                 if (!world.isClient()){
@@ -57,11 +54,9 @@ public class Casshen extends SwordItemWithEffect {
                         world.createExplosion(entityAttacker,damageSource,null,pos.getX(),pos.getY(),pos.getZ(),8.0F,false,World.ExplosionSourceType.NONE);
                     };
                 };
-                // Reset the charge
                 this.setCharge(stack,0);
             };
         };
-        // Call the super method to ensure standard behavior
         return super.postHit(stack, target, attacker);
     };
     @Override

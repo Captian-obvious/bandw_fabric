@@ -22,7 +22,6 @@ public class KyperiteBow extends BowItem {
         super.shoot(shooter, projectile, index, speed, divergence, yaw, target);
         if (shooter.getWorld() instanceof ServerWorld) {
             if (target != null && target instanceof LivingEntity) {
-                // Apply Crystal Infestation effect to the target
                 boolean success=target.addStatusEffect(new StatusEffectInstance(ModEffects.CRYSTAL_INFESTATION, 200, 1));
                 if (!success){
                     Defiance.LOGGER.info("Failed to apply effect 'bandw:crystal_infestation' to entity, ignoring and continuing");

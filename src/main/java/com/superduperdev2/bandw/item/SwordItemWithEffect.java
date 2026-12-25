@@ -7,16 +7,16 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
 
 public class SwordItemWithEffect extends SwordItem {
-    public int attack_damage;
+    public int attackDamage;
     public SwordItemWithEffect(ToolMaterial material,int attackDamage,float attackSpeed,Settings settings){
         super(material,attackDamage,attackSpeed,settings);
-        attack_damage=attackDamage;
+        this.attackDamage=attackDamage;
     };
     @Override
     public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker){
-        if (!target.getWorld().isClient){
+        if (!target.getWorld().isClient()){
             float targetHealth=target.getHealth();
-            if (targetHealth<attack_damage){
+            if (targetHealth<attackDamage){
                 weaponEffect(stack,target,attacker);
             };
         };

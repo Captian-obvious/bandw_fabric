@@ -20,7 +20,6 @@ public class DarkEnderPearl extends EnderPearlItem {
         if (!world.isClient()){
             if (player instanceof LivingEntity){
                 LivingEntity livingEntity=(LivingEntity) player;
-                // apply darkening to the player
                 StatusEffectInstance instance = new StatusEffectInstance(ModEffects.DARKENING,100,1,false,true,true);
                 boolean success=livingEntity.addStatusEffect(instance);
                 if (!success){

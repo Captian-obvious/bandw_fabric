@@ -10,7 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 public class HalfshadeIngot extends Item {
-    int effectDelay=20; //delay in ticks before applying effect
+    int effectDelay=5;
     int effectAcc=0;
     public HalfshadeIngot(Settings settings){
         super(settings);
@@ -22,7 +22,6 @@ public class HalfshadeIngot extends Item {
                 effectAcc+=1;
                 LivingEntity livingEntity=(LivingEntity) entity;
                 if (!livingEntity.hasStatusEffect(ModEffects.HALFSHADE_POISONING)){
-                    // apply darkening to the player
                     StatusEffectInstance instance = new StatusEffectInstance(ModEffects.HALFSHADE_POISONING,100,0,false,true,true);
                     boolean success=livingEntity.addStatusEffect(instance);
                     if (!success){
@@ -32,6 +31,6 @@ public class HalfshadeIngot extends Item {
                 };
             };
         };
-        super.inventoryTick(stack, world, entity, slot, selected); // Call the super method to retain default behavior
+        super.inventoryTick(stack, world, entity, slot, selected);
     };
 };

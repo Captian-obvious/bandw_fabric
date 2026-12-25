@@ -26,18 +26,4 @@ public class BladeOfDarkness extends SwordItemWithEffect {
         };
         return super.postHit(stack,target,attacker);
     };
-    @Override
-    public void weaponEffect(ItemStack stack, LivingEntity target, LivingEntity attacker){
-        if (target!=null && attacker!=null){
-            /*target.setHealth(target.getMaxHealth());
-            ServerWorld world=(ServerWorld) target.getWorld();
-            BlockPos pos=target.getBlockPos();
-            LightningEntity bolt=new LightningEntity(EntityType.LIGHTNING_BOLT,world);
-            bolt.refreshPositionAfterTeleport(Vec3d.ofBottomCenter(pos));
-            world.spawnEntity(bolt);
-            target.setHealth(0.0F);*/
-        }else{
-            Defiance.LOGGER.info("ERROR: target and attacker must not be null!");
-        };
-    };
 };
