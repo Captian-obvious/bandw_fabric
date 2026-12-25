@@ -26,6 +26,7 @@ public class PureDivinity extends ItemWithKillEffect {
     public PureDivinity(Settings settings) {
         super(settings);
     };
+
     @Override
     public void inventoryTick(ItemStack stack,World world,Entity entity,int slot,boolean selected){
         if (!world.isClient() && selected){
@@ -40,6 +41,7 @@ public class PureDivinity extends ItemWithKillEffect {
         };
         super.inventoryTick(stack,world,entity,slot,selected);
     };
+
     @Override
     public void onItemEntityDestroyed(ItemEntity entity){
         World world=entity.getWorld();
@@ -56,16 +58,18 @@ public class PureDivinity extends ItemWithKillEffect {
         };
         super.onItemEntityDestroyed(entity);
     };
-    
+
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type){
         tooltip.add(Text.translatable("itemTooltip.bandw.pure_divinity").formatted(Formatting.GOLD));
         super.appendTooltip(stack, context, tooltip, type);
     };
+
     @Override 
     public boolean canUseWhenNotInMainHand() {
         return true;
     };
+
     @Override 
     public void onKill(LivingEntity target, LivingEntity attacker) {
         if (attacker.getWorld() instanceof ServerWorld world) {
