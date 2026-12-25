@@ -17,7 +17,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.SwordItem;
 import net.minecraft.block.Block;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -65,7 +64,7 @@ public class ModItems {
     public static final RegistryKey<Item> HALFSHADE_BLADE_KEY=keyOfItem("halfshade_blade");
     public static final Item HALFSHADE_BLADE=register(new HalfshadeBlade(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(HALFSHADE_BLADE_KEY)), HALFSHADE_BLADE_KEY);
     public static final RegistryKey<Item> BLADE_OF_LIGHT_KEY=keyOfItem("blade_of_light");
-    public static final Item BLADE_OF_LIGHT=register(new SwordItem(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_LIGHT_KEY)), BLADE_OF_LIGHT_KEY);
+    public static final Item BLADE_OF_LIGHT=register(new BladeOfLight(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_LIGHT_KEY)), BLADE_OF_LIGHT_KEY);
     public static final RegistryKey<Item> BLADE_OF_DARKNESS_KEY=keyOfItem("blade_of_darkness");
     public static final Item BLADE_OF_DARKNESS=register(new BladeOfDarkness(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_DARKNESS_KEY)), BLADE_OF_DARKNESS_KEY);
     public static final RegistryKey<Item> BLADE_OF_KARMA_KEY=keyOfItem("blade_of_karma");
