@@ -20,10 +20,10 @@ import net.minecraft.util.Formatting;
 import net.minecraft.text.Text;
 import java.util.List;
 
-public class PureDivinity extends ItemWithKillEffect {
+public class PureDivinityItem extends ItemWithKillEffect {
     private int timeSinceLastSoundPlayed=0;
     private int timeBetweenSoundsTicks=10000;
-    public PureDivinity(Settings settings) {
+    public PureDivinityItem(Settings settings) {
         super(settings);
     };
 

@@ -20,10 +20,10 @@ import net.minecraft.text.Text;
 import java.util.List;
 import java.util.Set;
 
-public class RealityWarper extends Item {
+public class RealityWarperItem extends Item {
     int effectDelay=160; //delay in ticks before playing the sound again (its length, in this case 8 seconds)
     int effectAcc=0;
-    public RealityWarper(Settings settings){
+    public RealityWarperItem(Settings settings){
         super(settings);
     };
     @Override

@@ -13,8 +13,8 @@ import net.minecraft.item.BowItem;
 import net.minecraft.text.Text;
 import java.util.List;
 
-public class KyperiteBow extends BowItem {
-    public KyperiteBow(Settings settings) {
+public class KyperiteBowItem extends BowItem {
+    public KyperiteBowItem(Settings settings) {
         super(settings);
     };
     @Override

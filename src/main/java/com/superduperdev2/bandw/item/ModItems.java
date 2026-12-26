@@ -24,7 +24,7 @@ import java.util.function.Function;
 
 public class ModItems {
     //public static final ToolMaterial INFINITE_SORROW_MATERIAL=new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL,455,5.0F,1.5F,22);
-    public static final Item PURE_DIVINITY=register("pure_divinity",PureDivinity::new,new Item.Settings().maxCount(1));
+    public static final Item PURE_DIVINITY=register("pure_divinity",PureDivinityItem::new,new Item.Settings().maxCount(1).fireproof());
     public static final Item HALFSHADE_STICK=register("halfshade_stick", Item::new, new Item.Settings().maxCount(64));
     public static final Item LIGHT_STICK=register("light_stick", Item::new, new Item.Settings().maxCount(64));
     public static final Item LIGHT_ROD=register("light_rod", Item::new, new Item.Settings().maxCount(64));
@@ -36,7 +36,7 @@ public class ModItems {
         .maxCount(64)
         .food(new FoodComponent.Builder().nutrition(2).saturationModifier(0.5f).build())
     );
-    public static final Item WORM_MEAT=register("worm_meat",WormMeat::new,new Item.Settings()
+    public static final Item WORM_MEAT=register("worm_meat",WormMeatItem::new,new Item.Settings()
         .maxCount(64)
         .food(new FoodComponent.Builder().nutrition(5).saturationModifier(1.0f).build())
     );
@@ -49,28 +49,28 @@ public class ModItems {
     public static final Item DARK_SHARD=register("dark_shard",Item::new,new Item.Settings().maxCount(64));
     public static final Item DARK_STRING=register("dark_string", Item::new, new Item.Settings().maxCount(64));
     public static final Item DARK_BONEMEAL=register("dark_bonemeal", Item::new, new Item.Settings().maxCount(64));
-    public static final Item DARK_POUCH=register("dark_pouch", DarkPouch::new, new Item.Settings().maxCount(63));
+    public static final Item DARK_POUCH=register("dark_pouch", DarkPouchItem::new, new Item.Settings().maxCount(63));
     public static final Item DARK_LEATHER=register("dark_leather", Item::new, new Item.Settings().maxCount(64));
-    public static final Item HALFSHADE_INGOT=register("halfshade_ingot", HalfshadeIngot::new, new Item.Settings().maxCount(64));
+    public static final Item HALFSHADE_INGOT=register("halfshade_ingot", HalfshadeIngotItem::new, new Item.Settings().maxCount(64));
     public static final Item HALFSHADE_NUGGET=register("halfshade_nugget", Item::new, new Item.Settings().maxCount(64));
-    public static final Item BANISHED_MARK=register("banished_mark",MarkOfTheBanished::new,new Item.Settings().maxCount(1));
-    public static final Item GUARDIAN_MARK=register("guardian_mark",MarkOfTheGuardian::new,new Item.Settings().maxCount(1));
-    public static final Item REALITY_WARPER=register("reality_warper",RealityWarper::new,new Item.Settings().maxCount(1));
-    public static final Item EMBERS_FLAME=register("embers_flame",EmbersFlame::new,new Item.Settings().maxCount(1));
-    public static final Item KYPERITE_BOW=register("kyperite_bow",KyperiteBow::new,new Item.Settings().maxCount(1).enchantable(1));
-    public static final Item DARK_ENDER_PEARL=register("dark_ender_pearl",DarkEnderPearl::new,new Item.Settings().maxCount(1));
+    public static final Item BANISHED_MARK=register("banished_mark",MarkOfTheBanishedItem::new,new Item.Settings().maxCount(1));
+    public static final Item GUARDIAN_MARK=register("guardian_mark",MarkOfTheGuardianItem::new,new Item.Settings().maxCount(1));
+    public static final Item REALITY_WARPER=register("reality_warper",RealityWarperItem::new,new Item.Settings().maxCount(1));
+    public static final Item EMBERS_FLAME=register("embers_flame",EmbersFlameItem::new,new Item.Settings().maxCount(1));
+    public static final Item KYPERITE_BOW=register("kyperite_bow",KyperiteBowItem::new,new Item.Settings().maxCount(1).enchantable(1));
+    public static final Item DARK_ENDER_PEARL=register("dark_ender_pearl",DarkEnderPearlItem::new,new Item.Settings().maxCount(1));
     public static final RegistryKey<Item> BLADE_OF_INFINITE_SORROW_KEY=keyOfItem("blade_of_infinite_sorrow");
-    public static final Item BLADE_OF_INFINITE_SORROW=register(new BladeOfInfiniteSorrow(ToolMaterial.DIAMOND, 15, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_INFINITE_SORROW_KEY)), BLADE_OF_INFINITE_SORROW_KEY);
+    public static final Item BLADE_OF_INFINITE_SORROW=register(new BladeOfInfiniteSorrowItem(ToolMaterial.DIAMOND, 15, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_INFINITE_SORROW_KEY)), BLADE_OF_INFINITE_SORROW_KEY);
     public static final RegistryKey<Item> HALFSHADE_BLADE_KEY=keyOfItem("halfshade_blade");
-    public static final Item HALFSHADE_BLADE=register(new HalfshadeBlade(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(HALFSHADE_BLADE_KEY)), HALFSHADE_BLADE_KEY);
+    public static final Item HALFSHADE_BLADE=register(new HalfshadeBladeItem(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(HALFSHADE_BLADE_KEY)), HALFSHADE_BLADE_KEY);
     public static final RegistryKey<Item> BLADE_OF_LIGHT_KEY=keyOfItem("blade_of_light");
-    public static final Item BLADE_OF_LIGHT=register(new BladeOfLight(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_LIGHT_KEY)), BLADE_OF_LIGHT_KEY);
+    public static final Item BLADE_OF_LIGHT=register(new BladeOfLightItem(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_LIGHT_KEY)), BLADE_OF_LIGHT_KEY);
     public static final RegistryKey<Item> BLADE_OF_DARKNESS_KEY=keyOfItem("blade_of_darkness");
-    public static final Item BLADE_OF_DARKNESS=register(new BladeOfDarkness(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_DARKNESS_KEY)), BLADE_OF_DARKNESS_KEY);
+    public static final Item BLADE_OF_DARKNESS=register(new BladeOfDarknessItem(ToolMaterial.DIAMOND, 6, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_DARKNESS_KEY)), BLADE_OF_DARKNESS_KEY);
     public static final RegistryKey<Item> BLADE_OF_KARMA_KEY=keyOfItem("blade_of_karma");
-    public static final Item BLADE_OF_KARMA=register(new BladeOfKarma(ToolMaterial.DIAMOND, 10, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_KARMA_KEY)), BLADE_OF_KARMA_KEY);
+    public static final Item BLADE_OF_KARMA=register(new BladeOfKarmaItem(ToolMaterial.DIAMOND, 10, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_KARMA_KEY)), BLADE_OF_KARMA_KEY);
     public static final RegistryKey<Item> CASSHEN_KEY=keyOfItem("casshen");
-    public static final Item CASSHEN=register(new Casshen(ToolMaterial.DIAMOND, 10, -2.4F, new Item.Settings().enchantable(10).component(ModComponents.CHARGE_COMPONENT, 0).registryKey(CASSHEN_KEY)), CASSHEN_KEY);
+    public static final Item CASSHEN=register(new CasseChainesItem(ToolMaterial.DIAMOND, 10, -2.4F, new Item.Settings().enchantable(10).component(ModComponents.CHARGE_COMPONENT, 0).registryKey(CASSHEN_KEY)), CASSHEN_KEY);
     public static final RegistryKey<ItemGroup> bandw_items_group_key=keyOfItemGroup("bandw_items");
     public static final ItemGroup bandw_items_group=FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.DARK_BONE)).displayName(Text.translatable("itemGroup.bandw_items")).build();
     public static final RegistryKey<ItemGroup> bandw_blocks_group_key=keyOfItemGroup("bandw_blocks");

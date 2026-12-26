@@ -23,8 +23,8 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.text.Text;
 import java.util.List;
 
-public class EmbersFlame extends Item {
-    public EmbersFlame(Settings settings) {
+public class EmbersFlameItem extends Item {
+    public EmbersFlameItem(Settings settings) {
         super(settings);
     };
     @Override

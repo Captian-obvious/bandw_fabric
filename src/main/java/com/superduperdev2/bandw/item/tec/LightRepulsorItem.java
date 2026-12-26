@@ -15,8 +15,8 @@ import net.minecraft.util.Hand;
 import net.minecraft.text.Text;
 import java.util.List;
 
-public class LightRepulsor extends BowItem {
-    public LightRepulsor(Settings settings) {
+public class LightRepulsorItem extends BowItem {
+    public LightRepulsorItem(Settings settings) {
         super(settings);
     };
     @Override

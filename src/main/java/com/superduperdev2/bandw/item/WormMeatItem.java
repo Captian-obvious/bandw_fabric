@@ -7,8 +7,8 @@ import net.minecraft.util.Formatting;
 import net.minecraft.text.Text;
 import java.util.List;
 
-public class WormMeat extends Item {
-    public WormMeat(Settings settings) {
+public class WormMeatItem extends Item {
+    public WormMeatItem(Settings settings) {
         super(settings);
     };
     @Override

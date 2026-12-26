@@ -13,10 +13,10 @@ import net.minecraft.util.Formatting;
 import net.minecraft.text.Text;
 import java.util.List;
 
-public class MarkOfTheBanished extends Item {
+public class MarkOfTheBanishedItem extends Item {
     int effectDelay=5;
     int effectAcc=0;
-    public MarkOfTheBanished(Settings settings){
+    public MarkOfTheBanishedItem(Settings settings){
         super(settings);
     };
     @Override

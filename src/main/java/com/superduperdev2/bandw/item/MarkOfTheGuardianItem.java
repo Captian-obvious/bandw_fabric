@@ -13,10 +13,10 @@ import net.minecraft.util.Formatting;
 import net.minecraft.text.Text;
 import java.util.List;
 
-public class MarkOfTheGuardian extends Item {
+public class MarkOfTheGuardianItem extends Item {
     int effectDelay=5;
     int effectAcc=0;
-    public MarkOfTheGuardian(Settings settings){
+    public MarkOfTheGuardianItem(Settings settings){
         super(settings);
     };
     @Override

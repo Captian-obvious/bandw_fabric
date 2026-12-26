@@ -11,8 +11,8 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.ActionResult;
 
-public class LaserTurret extends Item {
-    public LaserTurret(Settings settings){
+public class LaserTurretItem extends Item {
+    public LaserTurretItem(Settings settings){
         super(settings);
     };
     public ActionResult useOnBlock(ItemUsageContext context){

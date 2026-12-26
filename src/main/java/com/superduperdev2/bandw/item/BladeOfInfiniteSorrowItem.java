@@ -16,9 +16,9 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-public class BladeOfKarma extends SwordItemWithEffect {
+public class BladeOfInfiniteSorrowItem extends SwordItemWithEffect {
     private ScheduledExecutorService timed_effect_executor;
-    public BladeOfKarma(ToolMaterial material,int attackDamage,float attackSpeed,Settings settings){
+    public BladeOfInfiniteSorrowItem(ToolMaterial material,int attackDamage,float attackSpeed,Settings settings){
         super(material,attackDamage,attackSpeed,settings);
     };
     @Override
@@ -44,3 +44,4 @@ public class BladeOfKarma extends SwordItemWithEffect {
         };
     };
 };
+//wcwcc?

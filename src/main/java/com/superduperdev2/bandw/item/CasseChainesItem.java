@@ -25,10 +25,10 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.List;
 
-public class Casshen extends SwordItemWithEffect {
+public class CasseChainesItem extends SwordItemWithEffect {
     private boolean isLaserEnabled=false;
     private ScheduledExecutorService timed_effect_executor;
-    public Casshen(ToolMaterial material,int attackDamage,float attackSpeed,Settings settings){
+    public CasseChainesItem(ToolMaterial material,int attackDamage,float attackSpeed,Settings settings){
         super(material,attackDamage,attackSpeed,settings);
     };
     @Override

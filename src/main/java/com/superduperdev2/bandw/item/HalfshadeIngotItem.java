@@ -9,10 +9,10 @@ import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
-public class HalfshadeIngot extends Item {
+public class HalfshadeIngotItem extends Item {
     int effectDelay=5;
     int effectAcc=0;
-    public HalfshadeIngot(Settings settings){
+    public HalfshadeIngotItem(Settings settings){
         super(settings);
     };
     @Override

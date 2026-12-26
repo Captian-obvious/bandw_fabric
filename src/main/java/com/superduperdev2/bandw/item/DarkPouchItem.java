@@ -8,8 +8,8 @@ import net.minecraft.util.Formatting;
 import net.minecraft.text.Text;
 import java.util.List;
 
-public class DarkPouch extends ThrowablePotionItem {
-    public DarkPouch(Item.Settings settings){
+public class DarkPouchItem extends ThrowablePotionItem {
+    public DarkPouchItem(Item.Settings settings){
         super(settings);
     };
     @Override

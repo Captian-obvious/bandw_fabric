@@ -11,8 +11,8 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.ActionResult;
 import net.minecraft.world.World;
 
-public class DarkEnderPearl extends EnderPearlItem {
-    public DarkEnderPearl(Item.Settings settings) {
+public class DarkEnderPearlItem extends EnderPearlItem {
+    public DarkEnderPearlItem(Item.Settings settings) {
         super(settings);
     };
     @Override
