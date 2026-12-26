@@ -1,5 +1,5 @@
 package com.superduperdev2.bandw.entity;
-
+import net.minecraft.entity.Entity;
 import com.superduperdev2.bandw.Defiance;
 import com.superduperdev2.bandw.entity.custom.CustomEntities;
 import net.minecraft.entity.EntityType;
@@ -11,14 +11,14 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryKey;
 
 public class ModEntities {
-    public static final RegistryKey<EntityType<?>> DARK_ENDERMAN_KEY=RegistryKey.of(RegistryKeys.ENTITY_TYPE,Identifier.of(Defiance.MOD_ID,"dark_enderman"));
-    public static final EntityType<DarkEndermanEntity> DARK_ENDERMAN=Registry.register(Registries.ENTITY_TYPE,DARK_ENDERMAN_KEY,EntityType.Builder.create(DarkEndermanEntity::new,SpawnGroup.MONSTER).dimensions(0.6f,2.9f).build(DARK_ENDERMAN_KEY));
-    public static final RegistryKey<EntityType<?>> DARK_ZOMBIE_KEY=RegistryKey.of(RegistryKeys.ENTITY_TYPE,Identifier.of(Defiance.MOD_ID,"dark_zombie"));
-    public static final EntityType<DarkZombieEntity> DARK_ZOMBIE=Registry.register(Registries.ENTITY_TYPE,DARK_ZOMBIE_KEY,EntityType.Builder.create(DarkZombieEntity::new,SpawnGroup.MONSTER).dimensions(0.6f,2.9f).build(DARK_ZOMBIE_KEY));
-    public static final RegistryKey<EntityType<?>> WALKER_KEY=RegistryKey.of(RegistryKeys.ENTITY_TYPE,Identifier.of(Defiance.MOD_ID,"walker"));
-    public static final EntityType<WalkerEntity> WALKER=Registry.register(Registries.ENTITY_TYPE,WALKER_KEY,EntityType.Builder.create(WalkerEntity::new,SpawnGroup.MONSTER).dimensions(0.6f,2.9f).build(WALKER_KEY));
-    public static final RegistryKey<EntityType<?>> LASER_TURRET_KEY=RegistryKey.of(RegistryKeys.ENTITY_TYPE,Identifier.of(Defiance.MOD_ID,"laser_turret"));
-    public static final EntityType<LaserTurretEntity> LASER_TURRET=Registry.register(Registries.ENTITY_TYPE,LASER_TURRET_KEY,EntityType.Builder.create(LaserTurretEntity::new,SpawnGroup.CREATURE).dimensions(0.6f,2.9f).build(LASER_TURRET_KEY));
+    public static final EntityType<DarkEndermanEntity> DARK_ENDERMAN=registerEntity("dark_enderman", DarkEndermanEntity::new, SpawnGroup.MONSTER, 0.6f, 2.9f);
+    public static final EntityType<DarkZombieEntity> DARK_ZOMBIE=registerEntity("dark_zombie", DarkZombieEntity::new, SpawnGroup.MONSTER, 0.6f, 2.9f);
+    public static final EntityType<WalkerEntity> WALKER=registerEntity("walker", WalkerEntity::new, SpawnGroup.MONSTER, 0.6f, 2.9f);
+    public static final EntityType<LaserTurretEntity> LASER_TURRET=registerEntity("laser_turret", LaserTurretEntity::new, SpawnGroup.CREATURE, 0.6f, 2.9f);
+    private static <T extends Entity> EntityType<T> registerEntity(String name, EntityType.EntityFactory<T> factory, SpawnGroup group, float width, float height) {
+        RegistryKey<EntityType<?>> key = RegistryKey.of(RegistryKeys.ENTITY_TYPE, Identifier.of(Defiance.MOD_ID, name));
+        return Registry.register(Registries.ENTITY_TYPE, key, EntityType.Builder.create(factory, group).dimensions(width, height).build(key));
+    };
     public static void registerEntities() {
         Defiance.LOGGER.info("Registering Entities for " + Defiance.MOD_ID);
         CustomEntities.registerCustomEntities();

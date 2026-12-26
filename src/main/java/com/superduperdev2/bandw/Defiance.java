@@ -7,6 +7,7 @@ import com.superduperdev2.bandw.fluid.ModFluids;
 import com.superduperdev2.bandw.sound.ModSounds;
 import com.superduperdev2.bandw.block.entity.ModBlockEntities;
 import com.superduperdev2.bandw.component.ModComponents;
+import com.superduperdev2.bandw.enchantment.effect.ModEnchantmentEffects;
 import com.superduperdev2.bandw.entity.damage.ModDamageSources;
 import com.superduperdev2.bandw.world.ModDimensions;
 import com.superduperdev2.bandw.world.dimension.ModDimensionTypes;
@@ -59,6 +60,7 @@ public class Defiance implements ModInitializer {
         ModPotions.registerPotions();
         ModEffects.registerEffects();
         ModSounds.registerSounds();
+        ModEnchantmentEffects.registerEnchantmentEffects();
     };
     public static void registerCharterHooks(){
         LOGGER.info("Registering Charter Hooks (contract severing functionality)...");

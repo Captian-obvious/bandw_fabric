@@ -1,4 +1,4 @@
-package com.superduperdev2.bandw.enchantment;
+package com.superduperdev2.bandw.enchantment.effect;
 
 import com.superduperdev2.bandw.Defiance;
 import net.minecraft.util.Identifier;
@@ -9,7 +9,6 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.effect.EnchantmentEntityEffect;
-import com.superduperdev2.bandw.enchantment.effect.SunderbeamEnchantmentEffect;
 
 public class ModEnchantmentEffects {
     public static final RegistryKey<Enchantment> SUNDERBEAM=of("sunderbeam");

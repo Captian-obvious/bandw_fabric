@@ -14,5 +14,6 @@ public class ModEntityRenderers {
         EntityRendererRegistry.register(ModEntities.WALKER, (EntityRendererFactory.Context context) -> new WalkerEntityRenderer(context));
         EntityRendererRegistry.register(ModEntities.LASER_TURRET, (EntityRendererFactory.Context context) -> new LaserTurretEntityRenderer(context));
         EntityRendererRegistry.register(CustomEntities.DIVINITY_CROSSHAIR, (EntityRendererFactory.Context context) -> new DivinityCrosshairEntityRenderer(context));
+        EntityRendererRegistry.register(CustomEntities.CASSE_CHAINES_EFFECT, (EntityRendererFactory.Context context) -> new CasseChainesEffectEntityRenderer(context));
     };
 };

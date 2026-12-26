@@ -3,6 +3,7 @@ package com.superduperdev2.bandw.item;
 import com.superduperdev2.bandw.Defiance;
 import com.superduperdev2.bandw.component.ModComponents;
 import com.superduperdev2.bandw.entity.damage.ModDamageSources;
+import com.superduperdev2.bandw.enchantment.effect.ModEnchantmentEffects;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.sound.SoundEvents;
@@ -39,7 +40,7 @@ public class CasseChainesItem extends SwordItemWithEffect {
                 this.setCharge(stack,currentCharge + 5);
             }else{
                 World world=target.getWorld();
-                // this.isLaserEnabled = stack.hasEnchantments() && stack.getEnchantmentLevel(ModEnchantments.SUNDERBEAM) > 0;
+                this.isLaserEnabled = stack.hasEnchantments() && stack.getEnchantments().getLevel(world.getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT).getEntry(ModEnchantmentEffects.SUNDERBEAM.getValue()).get()) > 0;
                 if (!world.isClient()){
                     Vec3d pos=Vec3d.ofBottomCenter(target.getBlockPos());
                     world.playSound(null,pos.getX(),pos.getY(),pos.getZ(),SoundEvents.ITEM_TRIDENT_THUNDER,SoundCategory.PLAYERS,1.0F,1.0F);
@@ -69,23 +70,10 @@ public class CasseChainesItem extends SwordItemWithEffect {
             };
             this.timed_effect_executor=Executors.newSingleThreadScheduledExecutor(); // little more safe than a random new thread
             this.timed_effect_executor.schedule(() -> {
-                DamageSource damageSource=new DamageSource(world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.NONSEVERING_STRIKE.getValue()).get());
+                DamageSource damageSource=new DamageSource(world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.SEVERING_STRIKE.getValue()).get());
                 BlockPos pos=target.getBlockPos();
-                //Vec3d particlePos=Vec3d.ofBottomCenter(pos);
                 LightningEntity bolt=new LightningEntity(EntityType.LIGHTNING_BOLT,world);
                 bolt.refreshPositionAfterTeleport(Vec3d.ofBottomCenter(pos));
-                /*int charter_color=16762880;
-                // Create dust effect with RGB (255,200,0) in floating-point format
-                DustParticleEffect charterSeverEffect=new DustParticleEffect(charter_color, 1.0F);
-                // Spawn particles in an outward expanding effect
-                for (int i = 0; i < 5;i++) {
-                    world.spawnParticles(charterSeverEffect,
-                        particlePos.getX() + (Math.random() - 0.5) * i,
-                        particlePos.getY() + (Math.random() - 0.5) * i,
-                        particlePos.getZ() + (Math.random() - 0.5) * i,
-                        20, 0.5 * i, 0.5 * i, 0.5 * i, 0.05);
-                };
-                */
                 world.spawnEntity(bolt);
                 target.damage(world,damageSource,target.getMaxHealth());
                 this.timed_effect_executor.shutdown();

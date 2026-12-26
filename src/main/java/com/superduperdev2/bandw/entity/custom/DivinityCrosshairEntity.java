@@ -16,15 +16,16 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, lets us do things like spam damage
+    private int despawnTime=100;
+    private int despawnDelay=despawnTime-40;
+    private int attackDelay=20;
+    private LivingEntity target;
     public final AnimationState spawnAnimationState = new AnimationState();
     public final AnimationState despawnAnimationState = new AnimationState();
     public final AnimationState attackAnimationState = new AnimationState();
-    private int despawnTime=100;
     public boolean isSpawning = true;
     public boolean hasAttacked = false;
     public boolean isDespawning = false;
-    private int attackDelay=20;
-    private LivingEntity target;
     public DivinityCrosshairEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
         this.setNoGravity(true);
@@ -73,7 +74,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
         };
         if (age==1 && this.isSpawning) {
             this.spawnAnimationState.start(age);
-        } else if (age>=this.attackDelay && age<this.despawnTime-40) {
+        } else if (age>=this.attackDelay && age<this.despawnDelay) {
             if (!this.hasAttacked) {
                 this.spawnAnimationState.stop();
                 this.isSpawning = false;
@@ -97,7 +98,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
                     );
                 }
             };
-        } else if (age>=this.despawnTime-40 && age<this.despawnTime && !this.isDespawning) {
+        } else if (age>=this.despawnDelay && age<this.despawnTime && !this.isDespawning) {
             this.spawnAnimationState.stop();
             this.attackAnimationState.stop();
             this.isSpawning = false;
