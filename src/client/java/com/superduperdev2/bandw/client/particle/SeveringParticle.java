@@ -1,4 +1,4 @@
-package com.superduperdev2.bandw.particle;
+package com.superduperdev2.bandw.client.particle;
 
 import net.minecraft.client.particle.SpriteBillboardParticle;
 import net.minecraft.client.world.ClientWorld;

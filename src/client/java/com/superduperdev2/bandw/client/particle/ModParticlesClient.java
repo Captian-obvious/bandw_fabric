@@ -2,7 +2,7 @@ package com.superduperdev2.bandw.client.particle;
 
 import com.superduperdev2.bandw.client.DefianceClient;
 import com.superduperdev2.bandw.particle.ModParticles;
-import com.superduperdev2.bandw.particle.SeveringParticle;
+
 import net.minecraft.client.particle.EndRodParticle;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 
