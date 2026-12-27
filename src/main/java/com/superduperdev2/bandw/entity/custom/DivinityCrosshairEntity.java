@@ -12,6 +12,8 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.HostileEntity;
 //import net.minecraft.particle.ParticleTypes;
 import com.superduperdev2.bandw.particle.ModParticles;
+import com.superduperdev2.bandw.sound.ModSounds;
+
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.Vec3d;
@@ -79,6 +81,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
         };
         if (age==1 && this.isSpawning) {
             this.spawnAnimationState.start(age);
+            this.playSound(ModSounds.PURE_DIVINITY_CHARGEUP);
         } else if (age>=this.attackDelay && age<this.despawnDelay) {
             if (!this.hasAttacked) {
                 this.spawnAnimationState.stop();
@@ -86,6 +89,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
                 this.isDespawning = false;
                 this.hasAttacked = true;
                 this.attackAnimationState.start(age);
+                this.playSound(ModSounds.PURE_DIVINITY_FIRE);
             }
             if (!isClient) {
                 ServerWorld serverWorld = (ServerWorld) this.getWorld();
@@ -102,19 +106,17 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
                         entity.getMaxHealth()
                     );
                 };
-                if (age%5==0) {
-                    serverWorld.spawnParticles(
-                        ModParticles.DIVINITY_GLOW,
-                        this.getX(),
-                        this.getY(),
-                        this.getZ(),
-                        1,
-                        0.0D,
-                        0.0D,
-                        0.0D,
-                        0.0D
-                    );
-                }
+                serverWorld.spawnParticles(
+                    ModParticles.DIVINITY_GLOW,
+                    this.getX(),
+                    this.getY(),
+                    this.getZ(),
+                    1,
+                    0.0D,
+                    0.0D,
+                    0.0D,
+                    0.0D
+                );
             };
         } else if (age>=this.despawnDelay && age<this.despawnTime && !this.isDespawning) {
             this.spawnAnimationState.stop();

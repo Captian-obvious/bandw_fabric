@@ -16,7 +16,10 @@ public class CorruptionStatusEffect extends StatusEffect {
     @Override
     public boolean canApplyUpdateEffect(int duration, int amplifier) {
         int interval = 60 >> amplifier;
-        return interval > 0 && duration % interval == 0;
+        if (interval <= 0) {
+            interval = 1;
+        };
+        return duration % interval == 0;
     };
     @Override
     public boolean applyUpdateEffect(ServerWorld world,LivingEntity entity, int amplifier) {

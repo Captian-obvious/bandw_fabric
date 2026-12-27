@@ -41,6 +41,18 @@
             "bandw:light_repulsor_fire"
         ]
     },
+    "pure_divinity_chargeup": {
+        "subtitle": "sound.bandw.pure_divinity_chargeup",
+        "sounds": [
+            "bandw:pure_divinity_chargeup"
+        ]
+    },
+    "pure_divinity_fire": {
+        "subtitle": "sound.bandw.pure_divinity_fire",
+        "sounds": [
+            "bandw:pure_divinity_fire"
+        ]
+    },
     "pure_divinity_ambience":{
         "subtitle": "sound.bandw.pure_divinity_ambience",
         "sounds":[

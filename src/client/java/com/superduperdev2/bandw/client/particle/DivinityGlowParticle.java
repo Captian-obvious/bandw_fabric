@@ -11,7 +11,7 @@ import net.minecraft.particle.SimpleParticleType;
 public class DivinityGlowParticle extends AnimatedParticle {
     protected DivinityGlowParticle(ClientWorld world, double x, double y, double z, SpriteProvider spriteProvider) {
         super(world, x, y, z, spriteProvider,0);
-        this.setMaxAge(25);
+        this.setMaxAge(15);
         this.setSpriteForAge(spriteProvider);
         this.red = 1.0F;
         this.green=1.0F;

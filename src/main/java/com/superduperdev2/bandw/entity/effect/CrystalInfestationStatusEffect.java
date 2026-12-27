@@ -14,15 +14,18 @@ public class CrystalInfestationStatusEffect extends StatusEffect {
     };
     @Override
     public boolean canApplyUpdateEffect(int duration, int amplifier) {
-        int interval = 40 >> amplifier;
-        return interval > 0 && duration % interval == 0;
+        int interval = 35 >> amplifier;
+        if (interval <= 0) {
+            interval = 1;
+        };
+        return duration % interval == 0;
     };
     @Override
     public boolean applyUpdateEffect(ServerWorld world,LivingEntity entity, int amplifier) {
         if (entity instanceof LivingEntity){
             DamageSource damageSource=new DamageSource(world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.CRYSTAL_INFESTATION.getValue()).get());
-            float damage = 1.0F; // You can adjust this value as needed
-            entity.damage(world,damageSource,damage);
+            entity.timeUntilRegen = 0;
+            entity.damage(world,damageSource,1.0F);
         };
         return super.applyUpdateEffect(world,entity,amplifier);
     };
