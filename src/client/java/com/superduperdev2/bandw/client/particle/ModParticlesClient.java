@@ -11,6 +11,7 @@ public class ModParticlesClient {
         DefianceClient.LOGGER.info("Registering particle factories for "+DefianceClient.MOD_ID);
         ParticleFactoryRegistry.getInstance().register(ModParticles.DIVINITY_SPARKLE, EndRodParticle.Factory::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.SEVERING, SeveringParticle.Factory::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.DIVINITY_GLOW, DivinityGlowParticle.Factory::new);
     }
 }
 

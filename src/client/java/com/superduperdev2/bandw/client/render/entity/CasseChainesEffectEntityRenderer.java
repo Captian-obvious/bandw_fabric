@@ -10,6 +10,10 @@ public class CasseChainesEffectEntityRenderer extends EntityRenderer<CasseChaine
         super(context);
     }
     @Override
+    protected float getShadowRadius(CasseChainesEffectEntityRenderState state) {
+        return 0.0F;
+    };
+    @Override
     public CasseChainesEffectEntityRenderState createRenderState() {
         return new CasseChainesEffectEntityRenderState();
     }

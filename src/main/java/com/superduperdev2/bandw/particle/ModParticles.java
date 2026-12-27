@@ -10,6 +10,7 @@ import net.minecraft.util.Identifier;
 public class ModParticles {
     public static final SimpleParticleType DIVINITY_SPARKLE = registerParticle("divinity_sparkle", FabricParticleTypes.simple());
     public static final SimpleParticleType SEVERING = registerParticle("severing", FabricParticleTypes.simple());
+    public static final SimpleParticleType DIVINITY_GLOW = registerParticle("divinity_glow", FabricParticleTypes.simple());
     public static SimpleParticleType registerParticle(String name,SimpleParticleType type) {
         return Registry.register(Registries.PARTICLE_TYPE, Identifier.of(Defiance.MOD_ID, name), type);
     };

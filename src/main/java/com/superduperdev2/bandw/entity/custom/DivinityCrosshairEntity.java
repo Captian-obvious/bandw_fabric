@@ -10,6 +10,8 @@ import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.HostileEntity;
+//import net.minecraft.particle.ParticleTypes;
+import com.superduperdev2.bandw.particle.ModParticles;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.Vec3d;
@@ -30,6 +32,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
         super(entityType, world);
         this.setNoGravity(true);
         this.setNoDrag(true);
+        this.setPersistent();
     };
     public static DefaultAttributeContainer.Builder createDivinityCrosshairAttributes() {
         return HostileEntity.createHostileAttributes()
@@ -59,7 +62,9 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
     @Override
     public void tick() {
         super.tick();
-        if (!this.getWorld().isClient() && this.target != null && this.target.isAlive()) {
+        World world = this.getWorld();
+        boolean isClient = world.isClient();
+        if (!isClient && this.target != null && this.target.isAlive()) {
             this.target.setYaw(0.0F);
             this.target.setPitch(0.0F);
             this.target.setHeadYaw(0.0F);
@@ -82,19 +87,32 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
                 this.hasAttacked = true;
                 this.attackAnimationState.start(age);
             }
-            if (!this.getWorld().isClient()) {
-                ServerWorld world = (ServerWorld) this.getWorld();
-                DamageSource damageSource=new DamageSource(world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.PURE_DIVINITY_STRIKE.getValue()).get());
-                for (LivingEntity entity :  world.getEntitiesByClass(
+            if (!isClient) {
+                ServerWorld serverWorld = (ServerWorld) this.getWorld();
+                DamageSource damageSource=new DamageSource(serverWorld.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.PURE_DIVINITY_STRIKE.getValue()).get());
+                for (LivingEntity entity :  serverWorld.getEntitiesByClass(
                     LivingEntity.class,
                     this.getBoundingBox().expand(1.0D),
                     entity -> entity.isAlive() && entity != this
                 )) {
                     entity.timeUntilRegen = 0;
                     entity.damage(
-                        world,
+                        serverWorld,
                         damageSource,
                         entity.getMaxHealth()
+                    );
+                };
+                if (age%5==0) {
+                    serverWorld.spawnParticles(
+                        ModParticles.DIVINITY_GLOW,
+                        this.getX(),
+                        this.getY(),
+                        this.getZ(),
+                        1,
+                        0.0D,
+                        0.0D,
+                        0.0D,
+                        0.0D
                     );
                 }
             };

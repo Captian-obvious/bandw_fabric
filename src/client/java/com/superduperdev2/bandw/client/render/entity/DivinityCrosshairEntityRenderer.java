@@ -25,6 +25,10 @@ public class DivinityCrosshairEntityRenderer extends MobEntityRenderer<DivinityC
         return new DivinityCrosshairEntityRenderState();
     };
     @Override
+    protected float getShadowRadius(DivinityCrosshairEntityRenderState state) {
+      return 0.0F;
+    };
+    @Override
     public void updateRenderState(DivinityCrosshairEntity entity, DivinityCrosshairEntityRenderState state, float tickDelta) {
         super.updateRenderState(entity, state, tickDelta);
         state.spawnAnimationState = entity.spawnAnimationState;

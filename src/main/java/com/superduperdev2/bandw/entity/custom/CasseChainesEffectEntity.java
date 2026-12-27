@@ -11,6 +11,7 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
@@ -26,6 +27,7 @@ public class CasseChainesEffectEntity extends HostileEntity { //this is odd but,
         super(entityType, world);
         this.setNoGravity(true);
         this.setNoDrag(true);
+        this.setInvisible(true);
     };
     public static DefaultAttributeContainer.Builder createCasseChainesEffectAttributes() {
         return HostileEntity.createHostileAttributes()
@@ -55,7 +57,9 @@ public class CasseChainesEffectEntity extends HostileEntity { //this is odd but,
     @Override
     public void tick() {
         super.tick();
-        if (!this.getWorld().isClient() && this.target != null && this.target.isAlive()) {
+        World world = this.getWorld();
+        boolean isClient = world.isClient();
+        if (!isClient && this.target != null && this.target.isAlive()) {
             this.target.setYaw(0.0F);
             this.target.setPitch(0.0F);
             this.target.setHeadYaw(0.0F);
@@ -68,18 +72,54 @@ public class CasseChainesEffectEntity extends HostileEntity { //this is odd but,
             this.target.setPosition(Vec3d.ofBottomCenter(this.getBlockPos()));
             this.target.setMovementSpeed(0.0F);
         };
+        if (!isClient) {
+            ServerWorld serverWorld = (ServerWorld) this.getWorld();
+            serverWorld.spawnParticles( //im gonna make this one orbit the entity
+                ParticleTypes.SOUL_FIRE_FLAME,
+                this.getX(),
+                this.getY(),
+                this.getZ(),
+                10,
+                0.0D,
+                0.0D,
+                0.0D,
+                0.5D
+            );
+            serverWorld.spawnParticles(
+                ParticleTypes.SOUL,
+                this.getX(),
+                this.getY(),
+                this.getZ(),
+                10,
+                0.0D,
+                0.0D,
+                0.0D,
+                0.5D
+            );
+            serverWorld.spawnParticles(
+                ParticleTypes.SMOKE,
+                this.getX(),
+                this.getY(),
+                this.getZ(),
+                5,
+                0.0D,
+                0.0D,
+                0.0D,
+                0.5D
+            );
+        }
         if (age>=this.attackDelay && age<this.despawnDelay) {
-            if (!this.getWorld().isClient()) {
-                ServerWorld world = (ServerWorld) this.getWorld();
-                DamageSource damageSource=new DamageSource(world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.PURE_DIVINITY_STRIKE.getValue()).get());
-                for (LivingEntity entity :  world.getEntitiesByClass(
+            if (!isClient) {
+                ServerWorld serverWorld = (ServerWorld) this.getWorld();
+                DamageSource damageSource=new DamageSource(serverWorld.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.SEVERING_STRIKE.getValue()).get());
+                for (LivingEntity entity :  serverWorld.getEntitiesByClass(
                     LivingEntity.class,
                     this.getBoundingBox().expand(1.0D),
                     entity -> entity.isAlive() && entity != this
                 )) {
                     entity.timeUntilRegen = 0;
                     entity.damage(
-                        world,
+                        serverWorld,
                         damageSource,
                         entity.getMaxHealth()
                     );
