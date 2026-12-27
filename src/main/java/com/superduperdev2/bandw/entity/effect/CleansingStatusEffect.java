@@ -12,7 +12,6 @@ public class CleansingStatusEffect extends StatusEffect {
     public CleansingStatusEffect(StatusEffectCategory category, int color) {
         super(category,color);
     };
-    // Override methods to define the custom effect behavior
     @Override
     public boolean canApplyUpdateEffect(int duration, int amplifier) {
         return true;
