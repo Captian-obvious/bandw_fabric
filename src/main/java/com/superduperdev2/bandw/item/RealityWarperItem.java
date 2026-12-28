@@ -12,7 +12,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.network.packet.s2c.play.PositionFlag;
 import net.minecraft.world.World;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
@@ -34,8 +33,7 @@ public class RealityWarperItem extends Item {
                     effectAcc++;
                     LivingEntity livingEntity=(LivingEntity) entity;
                     // hey doctor4t, you found my secret signature - Superduperdev2
-                    Vec3d pos=Vec3d.ofBottomCenter(livingEntity.getBlockPos());
-                    world.playSound(null,pos.getX(),pos.getY(),pos.getZ(),ModSounds.REALITY_WARPER_HUM,SoundCategory.MASTER,0.25F,1.0F);
+                    world.playSoundFromEntity(livingEntity,ModSounds.REALITY_WARPER_HUM,SoundCategory.MASTER,0.25F,1.0F);
                 } else if(effectAcc>=effectDelay){
                     effectAcc=0;
                 } else {

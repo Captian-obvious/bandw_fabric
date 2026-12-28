@@ -16,7 +16,6 @@ import com.superduperdev2.bandw.sound.ModSounds;
 
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, lets us do things like spam damage
@@ -33,12 +32,11 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
     public DivinityCrosshairEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
         this.setNoGravity(true);
-        this.setNoDrag(true);
         this.setInvulnerable(true);
     };
     public static DefaultAttributeContainer.Builder createDivinityCrosshairAttributes() {
         return HostileEntity.createHostileAttributes()
-            .add(EntityAttributes.MAX_HEALTH, 40.0D)
+            .add(EntityAttributes.MAX_HEALTH, 1.0D)
             .add(EntityAttributes.MOVEMENT_SPEED, 0.0D)
             .add(EntityAttributes.KNOCKBACK_RESISTANCE, 1.0D);
     };
@@ -75,7 +73,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
             this.target.setNoDrag(true);
             this.target.setSneaking(false);
             this.target.setSwimming(false);
-            this.target.setPosition(Vec3d.ofBottomCenter(this.getBlockPos()));
+            this.target.setPosition(this.getX(), this.getY(), this.getZ());
             this.target.setMovementSpeed(0.0F);
         };
         if (age==1 && this.isSpawning) {
@@ -95,7 +93,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
                 DamageSource damageSource=new DamageSource(serverWorld.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.PURE_DIVINITY_STRIKE.getValue()).get());
                 for (LivingEntity entity :  serverWorld.getEntitiesByClass(
                     LivingEntity.class,
-                    this.getBoundingBox().expand(0.5d),
+                    this.getBoundingBox().expand(1.0d),
                     entity -> entity.isAlive() && entity != this
                 )) {
                     entity.timeUntilRegen = 0;

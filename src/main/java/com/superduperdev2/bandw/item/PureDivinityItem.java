@@ -14,7 +14,6 @@ import net.minecraft.entity.LightningEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.Formatting;
 import net.minecraft.text.Text;
@@ -75,13 +74,13 @@ public class PureDivinityItem extends ItemWithKillEffect {
         if (attacker.getWorld() instanceof ServerWorld world) {
             target.setHealth(target.getMaxHealth());
             target.setOnGround(true);
-            BlockPos pos=target.getBlockPos();
+            double x=target.getX();
+            double y=target.getY();
+            double z=target.getZ();
             DivinityCrosshairEntity bolt=new DivinityCrosshairEntity(CustomEntities.DIVINITY_CROSSHAIR,world);
-            bolt.refreshPositionAfterTeleport(Vec3d.ofBottomCenter(pos));
-            bolt.setInvulnerable(true);
+            bolt.setPosition(x, y, z);
             world.spawnEntity(bolt);
             bolt.setAttackTarget(target);
         };
-        super.onKill(target, attacker);
     };
 };

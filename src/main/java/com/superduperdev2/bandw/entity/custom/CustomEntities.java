@@ -11,7 +11,7 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryKey;
 
 public class CustomEntities {
-    public static final EntityType<DivinityCrosshairEntity> DIVINITY_CROSSHAIR=registerEntity("divinity_crosshair", DivinityCrosshairEntity::new, SpawnGroup.AMBIENT, 0.8f, 0.8f);
+    public static final EntityType<DivinityCrosshairEntity> DIVINITY_CROSSHAIR=registerEntity("divinity_crosshair", DivinityCrosshairEntity::new, SpawnGroup.AMBIENT, 0.25f, 0.25f);
     public static final EntityType<CasseChainesEffectEntity> CASSE_CHAINES_EFFECT=registerEntity("casse_chaines_effect", CasseChainesEffectEntity::new, SpawnGroup.AMBIENT, 0.05f, 0.05f);
     private static <T extends Entity> EntityType<T> registerEntity(String name, EntityType.EntityFactory<T> factory, SpawnGroup group, float width, float height) {
         RegistryKey<EntityType<?>> key = RegistryKey.of(RegistryKeys.ENTITY_TYPE, Identifier.of(Defiance.MOD_ID, name));
