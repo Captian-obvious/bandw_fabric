@@ -33,7 +33,7 @@ public class RealityWarperItem extends Item {
                     effectAcc++;
                     LivingEntity livingEntity=(LivingEntity) entity;
                     // hey doctor4t, you found my secret signature - Superduperdev2
-                    world.playSoundFromEntity(livingEntity,ModSounds.REALITY_WARPER_HUM,SoundCategory.MASTER,0.25F,1.0F);
+                    world.playSound(null,livingEntity.getX(),livingEntity.getY(),livingEntity.getZ(),ModSounds.REALITY_WARPER_HUM,SoundCategory.MASTER,0.25F,1.0F);
                 } else if(effectAcc>=effectDelay){
                     effectAcc=0;
                 } else {
