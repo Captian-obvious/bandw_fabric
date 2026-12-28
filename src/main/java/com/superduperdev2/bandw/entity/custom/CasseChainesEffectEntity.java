@@ -137,7 +137,7 @@ public class CasseChainesEffectEntity extends HostileEntity { //this is odd but,
                 DamageSource damageSource=new DamageSource(serverWorld.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.SEVERING_STRIKE.getValue()).get());
                 for (LivingEntity entity :  serverWorld.getEntitiesByClass(
                     LivingEntity.class,
-                    this.getBoundingBox().expand(1.0D),
+                    this.getBoundingBox(),
                     entity -> entity.isAlive() && entity != this
                 )) {
                     entity.timeUntilRegen = 0;

@@ -1,5 +1,6 @@
 package com.superduperdev2.bandw.client.render.entity.model;
 
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.entity.model.EntityModel;
 import com.superduperdev2.bandw.client.render.entity.state.DivinityCrosshairEntityRenderState;
 import com.superduperdev2.bandw.client.render.entity.animation.DivinityCrosshairEntityAnimations;
@@ -12,7 +13,7 @@ import net.minecraft.client.model.TexturedModelData;
 import net.minecraft.client.model.Dilation;
 public class DivinityCrosshairEntityModel extends EntityModel<DivinityCrosshairEntityRenderState> {
     public DivinityCrosshairEntityModel(ModelPart root) {
-        super(root);
+        super(root,RenderLayer::getEyes);
     }
     public static TexturedModelData getTexturedModelData() {
         ModelData modelData = new ModelData();

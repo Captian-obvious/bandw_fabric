@@ -42,7 +42,6 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
             .add(EntityAttributes.MOVEMENT_SPEED, 0.0D)
             .add(EntityAttributes.KNOCKBACK_RESISTANCE, 1.0D);
     };
-
     public void setAttackTarget(LivingEntity target) {
         this.target = target;
     };
@@ -96,7 +95,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
                 DamageSource damageSource=new DamageSource(serverWorld.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getEntry(ModDamageSources.PURE_DIVINITY_STRIKE.getValue()).get());
                 for (LivingEntity entity :  serverWorld.getEntitiesByClass(
                     LivingEntity.class,
-                    this.getBoundingBox().expand(1.0D),
+                    this.getBoundingBox(),
                     entity -> entity.isAlive() && entity != this
                 )) {
                     entity.timeUntilRegen = 0;

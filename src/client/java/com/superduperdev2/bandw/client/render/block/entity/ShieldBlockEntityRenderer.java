@@ -8,9 +8,9 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.RenderLayer;
-import net.minecraft.client.MinecraftClient;
+// import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.math.BlockPos;
+// import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 public class ShieldBlockEntityRenderer implements BlockEntityRenderer<ShieldBlockEntity> {
     private static final Identifier TEXTURE = Identifier.of(DefianceClient.MOD_ID,"textures/block/shield.png");
@@ -20,15 +20,15 @@ public class ShieldBlockEntityRenderer implements BlockEntityRenderer<ShieldBloc
     @Override
     public void render(ShieldBlockEntity entity, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
         matrices.push();
-        BlockPos blockpos = entity.getPos();
-        Vec3d pos=Vec3d.ofBottomCenter(blockpos);
-        Vec3d camPos = MinecraftClient.getInstance().gameRenderer.getCamera().getPos();
-        double distance = camPos.distanceTo(pos);
+        // BlockPos blockpos = entity.getPos();
+        // Vec3d pos=Vec3d.ofBottomCenter(blockpos);
+        // Vec3d camPos = MinecraftClient.getInstance().gameRenderer.getCamera().getPos();
+        // double distance = camPos.distanceTo(pos);
         float size = entity.getShield().getSize();
-        if (distance > (double) size * 2.0d) {
-            matrices.pop();
-            return;
-        };
+        // if (distance > (double) size * 2.0d) {
+        //     matrices.pop();
+        //     return;
+        // };
         matrices.scale(size, size, size);
         renderCube(matrices, vertexConsumers, light, overlay, TEXTURE, size);
         matrices.pop();
