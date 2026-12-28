@@ -20,28 +20,17 @@ import java.util.Set;
 
 public class RealityWarperItem extends Item {
     int effectDelay=160; //delay in ticks before playing the sound again (its length, in this case 8 seconds)
-    int effectAcc=0;
     public RealityWarperItem(Settings settings){
         super(settings);
     };
     @Override
     public void inventoryTick(ItemStack stack,World world,Entity entity,int slot,boolean selected) {
         if (!world.isClient()){
-            if (entity instanceof LivingEntity && selected){
-                if(effectAcc==0){
-                    effectAcc++;
-                    LivingEntity livingEntity=(LivingEntity) entity;
-                    // hey doctor4t, you found my secret signature - Superduperdev2
-                    world.playSound(null,livingEntity.getX(),livingEntity.getY(),livingEntity.getZ(),ModSounds.REALITY_WARPER_HUM,SoundCategory.MASTER,0.25F,1.0F);
-                } else if(effectAcc>=effectDelay){
-                    effectAcc=0;
-                } else {
-                    effectAcc++;
-                }
-            } else {
-                effectAcc=0;
+            if (selected && entity instanceof LivingEntity livingEntity && livingEntity.age % effectDelay == 0){
+                // hey doctor4t, you found my secret signature - Superduperdev2
+                world.playSound(null,livingEntity.getX(),livingEntity.getY(),livingEntity.getZ(),ModSounds.REALITY_WARPER_HUM,SoundCategory.AMBIENT,0.25F,1.0F);
             }
-        };
+        }
         super.inventoryTick(stack, world, entity, slot, selected);
     };
     @Override
