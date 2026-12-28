@@ -10,7 +10,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.network.packet.s2c.play.PositionFlag;
 import net.minecraft.world.World;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.ActionResult;
@@ -48,8 +47,6 @@ public class RealityWarperItem extends Item {
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
         tooltip.add(Text.translatable("itemTooltip.bandw.reality_warper").formatted(Formatting.LIGHT_PURPLE,Formatting.ITALIC));
-        tooltip.add(Text.translatable("itemTooltip.bandw.reality_warper_L2").formatted(Formatting.GOLD,Formatting.ITALIC));
-        tooltip.add(Text.translatable("itemTooltip.bandw.reality_warper_L3").formatted(Formatting.GOLD,Formatting.ITALIC));
         super.appendTooltip(stack, context, tooltip, type);
     };
     @Override
@@ -71,8 +68,7 @@ public class RealityWarperItem extends Item {
                 targetWorld=world.getServer().getWorld(ModDimensions.THE_VOID);
             };
             if (targetWorld != null) {
-                Set<PositionFlag> flags=Set.of(PositionFlag.X, PositionFlag.Y, PositionFlag.Z);
-                player.teleport(targetWorld,player.getX(),player.getY(),player.getZ(),flags,player.getYaw(),player.getPitch(),false);
+                player.teleport(targetWorld,player.getX(),player.getY(),player.getZ(),Set.of(),player.getYaw(),player.getPitch(),false);
                 player.sendMessage(Text.literal("You feel reality shift around you...").formatted(Formatting.GOLD,Formatting.ITALIC), false);
             };
         };
