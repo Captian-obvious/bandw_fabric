@@ -109,7 +109,7 @@ public class DivinityCrosshairEntity extends HostileEntity { //this is odd but, 
                 serverWorld.spawnParticles(
                     ModParticles.DIVINITY_GLOW,
                     this.getX(),
-                    this.getY(),
+                    this.getY()+1.5D,
                     this.getZ(),
                     1,
                     0.0D,

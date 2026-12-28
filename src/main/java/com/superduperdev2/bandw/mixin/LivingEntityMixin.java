@@ -21,23 +21,32 @@ public class LivingEntityMixin{
         if ((Object)this instanceof LivingEntity target && !target.getWorld().isClient) {
             float resultingHealth = target.getHealth() - amount;
             if (resultingHealth <= 0.0F && source.getAttacker() instanceof PlayerEntity attacker && !hasKillEffectFired) {
-                ItemStack used = attacker.getMainHandStack();
-                ItemStack item = !(used.getItem() instanceof ItemWithKillEffect) ? attacker.getOffHandStack() : used;
-                if(item.getItem() instanceof ItemWithKillEffect effectItem) {
-                    hasKillEffectFired=true;
-                    effectItem.onKill(target, attacker);
-                } else if (!(item.getItem() instanceof ItemWithKillEffect)) {
+                ItemStack item = attacker.getMainHandStack();
+                if (!(item.getItem() instanceof ItemWithKillEffect)) {
+                    item = attacker.getOffHandStack();
+                };
+                if (item.getItem() instanceof ItemWithKillEffect effect) {
+                    hasKillEffectFired = true;
+                    try {
+                        effect.onKill(target, attacker);
+                        cir.setReturnValue(false);
+                    } finally {
+                        hasKillEffectFired = false;
+                    };
+                } else {
                     for (ItemStack stack : attacker.getInventory().main) {
-                        if (stack.getItem() instanceof ItemWithKillEffect effectItem && effectItem.canUseWhenNotInMainHand()) {
-                            hasKillEffectFired=true;
-                            effectItem.onKill(target, attacker);
+                        if (stack.getItem() instanceof ItemWithKillEffect effect
+                                && effect.canUseWhenNotInMainHand()) {
+                            hasKillEffectFired = true;
+                            try {
+                                effect.onKill(target, attacker);
+                                cir.setReturnValue(false);
+                            } finally {
+                                hasKillEffectFired = false;
+                            };
                             break;
                         };
                     };
-                };
-                if (hasKillEffectFired){
-                    hasKillEffectFired=false;
-                    cir.cancel();
                 };
             };
         };

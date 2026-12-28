@@ -74,22 +74,45 @@ public class CasseChainesEffectEntity extends HostileEntity { //this is odd but,
         };
         if (!isClient) {
             ServerWorld serverWorld = (ServerWorld) this.getWorld();
-            serverWorld.spawnParticles( //im gonna make this one orbit the entity
+            double xPos = this.getX();
+            double yPos = this.getY()+0.5D;
+            double zPos = this.getZ();
+            double radius = 1.0D;
+            double orbitSpeed = 0.15D;
+            double cosFactor = Math.cos(this.age * orbitSpeed);
+            double sinFactor = Math.sin(this.age * orbitSpeed);
+            double orbitX = xPos + cosFactor * radius;
+            double orbitY = yPos;
+            double orbitZ = zPos + sinFactor * radius;
+            double oppositeX = xPos - cosFactor * radius;
+            double oppositeZ = zPos - sinFactor * radius;
+            serverWorld.spawnParticles(
                 ParticleTypes.SOUL_FIRE_FLAME,
-                this.getX(),
-                this.getY(),
-                this.getZ(),
-                10,
+                orbitX,
+                orbitY,
+                orbitZ,
+                5,
                 0.0D,
                 0.0D,
                 0.0D,
-                0.5D
+                0.0D
+            );
+            serverWorld.spawnParticles(
+                ParticleTypes.SOUL_FIRE_FLAME,
+                oppositeX,
+                orbitY,
+                oppositeZ,
+                5,
+                0.0D,
+                0.0D,
+                0.0D,
+                0.0D
             );
             serverWorld.spawnParticles(
                 ParticleTypes.SOUL,
-                this.getX(),
-                this.getY(),
-                this.getZ(),
+                xPos,
+                yPos,
+                zPos,
                 10,
                 0.0D,
                 0.0D,
@@ -98,9 +121,9 @@ public class CasseChainesEffectEntity extends HostileEntity { //this is odd but,
             );
             serverWorld.spawnParticles(
                 ParticleTypes.SMOKE,
-                this.getX(),
-                this.getY(),
-                this.getZ(),
+                xPos,
+                yPos,
+                zPos,
                 5,
                 0.0D,
                 0.0D,
