@@ -44,11 +44,11 @@ public class ModItems {
     );
     public static final Item WORM_MEAT=register("worm_meat",WormMeatItem::new,new Item.Settings()
         .maxCount(64)
-        .food(new FoodComponent.Builder().nutrition(5).saturationModifier(1.0f).build())
+        .food(new FoodComponent.Builder().nutrition(2).saturationModifier(0.5f).build())
     );
     public static final Item COOKED_WORM_MEAT=register("cooked_worm_meat",Item::new,new Item.Settings()
         .maxCount(64)
-        .food(new FoodComponent.Builder().nutrition(8).saturationModifier(1.5f).build())
+        .food(new FoodComponent.Builder().nutrition(8).saturationModifier(1.25f).build())
     );
     public static final Item DARK_BONE=register("dark_bone", Item::new, new Item.Settings().maxCount(64));
     public static final Item DARK_SPIDER_EYE=register("dark_spider_eye", Item::new, new Item.Settings().maxCount(63));
