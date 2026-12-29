@@ -21,6 +21,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemGroups;
 import net.minecraft.item.ItemStack;
 import net.minecraft.block.Block;
 import net.minecraft.text.Text;
@@ -66,6 +67,7 @@ public class ModItems {
     public static final Item DARK_ENDER_PEARL=register("dark_ender_pearl",DarkEnderPearlItem::new,new Item.Settings().maxCount(1));
     public static final Item WALKER_SPAWN_EGG=registerSpawnEgg("walker_spawn_egg", ModEntities.WALKER, 0x000000, 0x808080);
     public static final Item DARK_ENDERMAN_SPAWN_EGG=registerSpawnEgg("dark_enderman_spawn_egg", ModEntities.DARK_ENDERMAN, 0x000000, 0x808080);
+    public static final Item DARK_ZOMBIE_SPAWN_EGG=registerSpawnEgg("dark_zombie_spawn_egg", ModEntities.DARK_ZOMBIE, 0x000000, 0x808080);
     public static final RegistryKey<Item> BLADE_OF_INFINITE_SORROW_KEY=keyOfItem("blade_of_infinite_sorrow");
     public static final Item BLADE_OF_INFINITE_SORROW=register(new BladeOfInfiniteSorrowItem(ToolMaterial.DIAMOND, 15, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_INFINITE_SORROW_KEY)), BLADE_OF_INFINITE_SORROW_KEY);
     public static final RegistryKey<Item> HALFSHADE_BLADE_KEY=keyOfItem("halfshade_blade");
@@ -215,6 +217,11 @@ public class ModItems {
             TecItems.TURRET_JOINTS,
             TecItems.LIGHT_REPULSOR
         };
+        Item[] spawn_eggs={
+            ModItems.DARK_ZOMBIE_SPAWN_EGG,
+            ModItems.DARK_ENDERMAN_SPAWN_EGG,
+            ModItems.WALKER_SPAWN_EGG
+        };
         ItemGroupEvents.modifyEntriesEvent(bandw_items_group_key).register(itemGroup -> {
             for (Item item : items) {
                 itemGroup.add(item);
@@ -228,6 +235,11 @@ public class ModItems {
         ItemGroupEvents.modifyEntriesEvent(bandw_blocks_group_key).register(itemGroup -> {
             for (Block block : blocks) {
                 itemGroup.add(block.asItem());
+            };
+        });
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(itemGroup -> {
+            for (Item item : spawn_eggs) {
+                itemGroup.add(item);
             };
         });
     };
