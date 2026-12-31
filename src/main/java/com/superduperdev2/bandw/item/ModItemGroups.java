@@ -31,7 +31,6 @@ public class ModItemGroups {
     };
     public static void registerItemGroups(){
         Defiance.LOGGER.info("Registering item groups for " + Defiance.MOD_ID);
-        Defiance.LOGGER.info("Registering Item Group Contents for " + Defiance.MOD_ID);
         Block[] blocks={
             ModBlocks.DARK_LOG,
             ModBlocks.DEAD_DARK_LOG,
@@ -131,17 +130,17 @@ public class ModItemGroups {
             ModItems.DARK_ENDERMAN_SPAWN_EGG,
             ModItems.WALKER_SPAWN_EGG
         };
-        ItemGroupEvents.modifyEntriesEvent(ModItemGroups.BANDW_ITEMS).register(itemGroup -> {
+        ItemGroupEvents.modifyEntriesEvent(BANDW_ITEMS).register(itemGroup -> {
             for (Item item : items) {
                 itemGroup.add(item);
             };
         });
-        ItemGroupEvents.modifyEntriesEvent(ModItemGroups.BANDW_TEC).register(itemGroup -> {
+        ItemGroupEvents.modifyEntriesEvent(BANDW_TEC).register(itemGroup -> {
             for (Item item : tec_items) {
                 itemGroup.add(item);
             };
         });
-        ItemGroupEvents.modifyEntriesEvent(ModItemGroups.BANDW_BLOCKS).register(itemGroup -> {
+        ItemGroupEvents.modifyEntriesEvent(BANDW_BLOCKS).register(itemGroup -> {
             for (Block block : blocks) {
                 itemGroup.add(block.asItem());
             };

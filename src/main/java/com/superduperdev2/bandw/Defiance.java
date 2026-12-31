@@ -11,6 +11,7 @@ import com.superduperdev2.bandw.enchantment.effect.ModEnchantmentEffects;
 import com.superduperdev2.bandw.entity.damage.ModDamageSources;
 import com.superduperdev2.bandw.world.ModDimensions;
 import com.superduperdev2.bandw.world.dimension.ModDimensionTypes;
+import com.superduperdev2.bandw.item.ModItemGroups;
 import com.superduperdev2.bandw.item.ModItems;
 import com.superduperdev2.bandw.potion.ModPotions;
 import com.superduperdev2.bandw.entity.ModEntityAttributes;
@@ -60,6 +61,7 @@ public class Defiance implements ModInitializer {
         ModPotions.registerPotions();
         ModEffects.registerEffects();
         ModSounds.registerSounds();
+        ModItemGroups.registerItemGroups();
         ModEnchantmentEffects.registerEnchantmentEffects();
     };
     public static void registerCharterHooks(){
