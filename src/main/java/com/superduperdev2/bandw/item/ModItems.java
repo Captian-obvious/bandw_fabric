@@ -4,12 +4,8 @@ package com.superduperdev2.bandw.item;
 import com.superduperdev2.bandw.Defiance;
 import com.superduperdev2.bandw.item.tec.TecItems;
 import com.superduperdev2.bandw.item.magic.MagicItems;
-import com.superduperdev2.bandw.block.ModBlocks;
 import com.superduperdev2.bandw.component.ModComponents;
 import com.superduperdev2.bandw.entity.ModEntities;
-
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKeys;
@@ -20,11 +16,6 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.item.Item;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.ToolMaterial;
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.item.ItemStack;
-import net.minecraft.block.Block;
-import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import java.util.function.Function;
 
@@ -80,21 +71,12 @@ public class ModItems {
     public static final Item BLADE_OF_KARMA=register(new BladeOfKarmaItem(ToolMaterial.DIAMOND, 10, -2.4F, new Item.Settings().enchantable(10).registryKey(BLADE_OF_KARMA_KEY)), BLADE_OF_KARMA_KEY);
     public static final RegistryKey<Item> CASSHEN_KEY=keyOfItem("casshen");
     public static final Item CASSHEN=register(new CasseChainesItem(ToolMaterial.DIAMOND, 10, -2.4F, new Item.Settings().enchantable(10).component(ModComponents.CHARGE_COMPONENT, 0).registryKey(CASSHEN_KEY)), CASSHEN_KEY);
-    public static final RegistryKey<ItemGroup> bandw_items_group_key=keyOfItemGroup("bandw_items");
-    public static final ItemGroup bandw_items_group=FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.DARK_BONE)).displayName(Text.translatable("itemGroup.bandw_items")).build();
-    public static final RegistryKey<ItemGroup> bandw_blocks_group_key=keyOfItemGroup("bandw_blocks");
-    public static final ItemGroup bandw_blocks_group=FabricItemGroup.builder().icon(() -> new ItemStack(ModBlocks.CORRUPTED_GRASS_BLOCK.asItem())).displayName(Text.translatable("itemGroup.bandw_blocks")).build();
-    public static final RegistryKey<ItemGroup> bandw_tec_group_key=keyOfItemGroup("bandw_tec");
-    public static final ItemGroup bandw_tec_group=FabricItemGroup.builder().icon(() -> new ItemStack(TecItems.TEC_DUST)).displayName(Text.translatable("itemGroup.bandw_tec")).build();
     public static void initialize(){
         System.out.println("Mod Items Initialized!");
         registerItems();
     };
     private static RegistryKey<Item> keyOfItem(String name){
         return RegistryKey.of(RegistryKeys.ITEM, Identifier.of(Defiance.MOD_ID, name));
-    };
-    private static RegistryKey<ItemGroup> keyOfItemGroup(String name){
-        return RegistryKey.of(Registries.ITEM_GROUP.getKey(), Identifier.of(Defiance.MOD_ID, name));
     };
     private static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
         RegistryKey<Item> itemKey=keyOfItem(name);
@@ -117,130 +99,7 @@ public class ModItems {
     };
     public static void registerItems(){
         Defiance.LOGGER.info("Registering items for " + Defiance.MOD_ID);
-        Registry.register(Registries.ITEM_GROUP,bandw_items_group_key,bandw_items_group);
-        Registry.register(Registries.ITEM_GROUP,bandw_blocks_group_key,bandw_blocks_group);
-        Registry.register(Registries.ITEM_GROUP,bandw_tec_group_key,bandw_tec_group);
         TecItems.registerTecItems();
         MagicItems.registerMagicItems();
-        Defiance.LOGGER.info("Registering Item Group Contents for " + Defiance.MOD_ID);
-        Block[] blocks={
-            ModBlocks.DARK_LOG,
-            ModBlocks.DEAD_DARK_LOG,
-            ModBlocks.DARK_BARK,
-            ModBlocks.DARK_PLANKS,
-            ModBlocks.DARK_BRICKS,
-            ModBlocks.LIGHT_PLANKS,
-            ModBlocks.LIGHT_PLANK_SLAB,
-            ModBlocks.LIGHT_PLANK_STAIRS,
-            ModBlocks.LIGHT_BRICKS,
-            ModBlocks.LIGHT_BRICK_SLAB,
-            ModBlocks.LIGHT_BRICK_STAIRS,
-            ModBlocks.LIGHT_BRICK_WALL,
-            ModBlocks.PURE_LIGHT_BRICKS,
-            ModBlocks.LIGHT_CHISELED_BRICKS,
-            ModBlocks.CRACKED_LIGHT_BRICKS,
-            ModBlocks.CRACKED_LIGHT_BRICK_SLAB,
-            ModBlocks.CRACKED_LIGHT_BRICK_STAIRS,
-            ModBlocks.CRACKED_LIGHT_BRICK_WALL,
-            ModBlocks.LIGHT_TILES,
-            ModBlocks.LIGHT_TILE_SLAB,
-            ModBlocks.LIGHT_TILE_STAIRS,
-            ModBlocks.LIGHT_TILE_WALL,
-            ModBlocks.CRACKED_LIGHT_TILES,
-            ModBlocks.CRACKED_LIGHT_TILE_SLAB,
-            ModBlocks.CRACKED_LIGHT_TILE_STAIRS,
-            ModBlocks.CRACKED_LIGHT_TILE_WALL,
-            ModBlocks.LIGHT_IRON_BLOCK,
-            ModBlocks.PURIFIED_COBBLESTONE,
-            ModBlocks.PURIFIED_STONE,
-            ModBlocks.PURIFIED_SAND,
-            ModBlocks.PURIFIED_GRAVEL,
-            ModBlocks.PURIFIED_DIRT,
-            ModBlocks.PURIFIED_GRASS_BLOCK,
-            ModBlocks.CORRUPTED_COBBLESTONE,
-            ModBlocks.CORRUPTED_STONE,
-            ModBlocks.CORRUPTED_SAND,
-            ModBlocks.CORRUPTED_GRAVEL,
-            ModBlocks.CONDENSED_CORRUPTION,
-            ModBlocks.CORRUPTED_DIRT,
-            ModBlocks.CORRUPTED_GRASS_BLOCK,
-            ModBlocks.SHIELD_OF_LIGHT_BLOCK
-        };
-        Item[] items={
-            ModItems.BLADE_OF_INFINITE_SORROW,
-            ModItems.HALFSHADE_BLADE,
-            ModItems.CASSHEN,
-            ModItems.KYPERITE_BOW,
-            ModItems.BLADE_OF_KARMA,
-            ModItems.BLADE_OF_LIGHT,
-            ModItems.BLADE_OF_DARKNESS,
-            ModItems.BANISHED_MARK,
-            ModItems.EMBERS_FLAME,
-            ModItems.REALITY_WARPER,
-            ModItems.GUARDIAN_MARK,
-            ModItems.DARK_ENDER_PEARL,
-            ModItems.PURE_DIVINITY,
-            ModItems.HALFSHADE_INGOT,
-            ModItems.HALFSHADE_NUGGET,
-            ModItems.HALFSHADE_STICK,
-            ModItems.LIGHT_STICK,
-            ModItems.LIGHT_ROD,
-            ModItems.LIGHT_PLATE,
-            ModItems.LIGHT_SHARD,
-            ModItems.LIGHT_IRON_INGOT,
-            ModItems.RAW_LIGHT_ORE,
-            ModItems.BURNT_FLESH,
-            ModItems.WORM_MEAT,
-            ModItems.COOKED_WORM_MEAT,
-            ModItems.DARK_BONE,
-            ModItems.DARK_BONEMEAL,
-            ModItems.DARK_POUCH,
-            ModItems.DARK_SPIDER_EYE,
-            ModItems.DARK_STRING,
-            ModItems.DARK_LEATHER,
-            ModItems.DARK_SHARD,
-            MagicItems.SCROLL
-        };
-        Item[] tec_items={
-            TecItems.TEC_DUST,
-            TecItems.TEC_GEARBOX,
-            TecItems.TEC_CHIP_BASE,
-            TecItems.TEC_COMPUTER_CHIP,
-            TecItems.TEC_COMPUTER_BOX,
-            TecItems.IRON_ROD,
-            TecItems.IRON_HOOK,
-            TecItems.IRON_BASE,
-            TecItems.LASER_TURRET,
-            TecItems.LASER_TURRET_HEAD,
-            TecItems.TURRET_BASE,
-            TecItems.TURRET_BOX,
-            TecItems.TURRET_JOINTS,
-            TecItems.LIGHT_REPULSOR
-        };
-        Item[] spawn_eggs={
-            ModItems.DARK_ZOMBIE_SPAWN_EGG,
-            ModItems.DARK_ENDERMAN_SPAWN_EGG,
-            ModItems.WALKER_SPAWN_EGG
-        };
-        ItemGroupEvents.modifyEntriesEvent(bandw_items_group_key).register(itemGroup -> {
-            for (Item item : items) {
-                itemGroup.add(item);
-            };
-        });
-        ItemGroupEvents.modifyEntriesEvent(bandw_tec_group_key).register(itemGroup -> {
-            for (Item item : tec_items) {
-                itemGroup.add(item);
-            };
-        });
-        ItemGroupEvents.modifyEntriesEvent(bandw_blocks_group_key).register(itemGroup -> {
-            for (Block block : blocks) {
-                itemGroup.add(block.asItem());
-            };
-        });
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(itemGroup -> {
-            for (Item item : spawn_eggs) {
-                itemGroup.add(item);
-            };
-        });
     };
 };
