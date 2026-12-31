@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "banw:corrupted_gravel",
+          "name": "bandw:corrupted_gravel",
           "weight": 80,
           "functions": [
             {

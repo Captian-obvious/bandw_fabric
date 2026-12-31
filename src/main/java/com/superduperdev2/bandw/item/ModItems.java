@@ -14,6 +14,7 @@ import net.minecraft.component.type.FoodComponent;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.item.Item;
+// import net.minecraft.item.SmithingTemplateItem;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.util.Identifier;
@@ -50,6 +51,7 @@ public class ModItems {
     public static final Item DARK_LEATHER=register("dark_leather", Item::new, new Item.Settings().maxCount(64));
     public static final Item HALFSHADE_INGOT=register("halfshade_ingot", HalfshadeIngotItem::new, new Item.Settings().maxCount(64));
     public static final Item HALFSHADE_NUGGET=register("halfshade_nugget", Item::new, new Item.Settings().maxCount(64));
+    public static final Item HALFSHADE_UPGRADE=register("halfshade_upgrade", Item::new, new Item.Settings().maxCount(1)); // Halfshade upgrade item, should be a smithing template later but for testing.....
     public static final Item BANISHED_MARK=register("banished_mark",MarkOfTheBanishedItem::new,new Item.Settings().maxCount(1));
     public static final Item GUARDIAN_MARK=register("guardian_mark",MarkOfTheGuardianItem::new,new Item.Settings().maxCount(1));
     public static final Item REALITY_WARPER=register("reality_warper",RealityWarperItem::new,new Item.Settings().maxCount(1));

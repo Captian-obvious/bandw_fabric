@@ -18,7 +18,7 @@ import net.minecraft.text.Text;
 import net.minecraft.block.Block;
 
 public class ModItemGroups {
-    public static final RegistryKey<ItemGroup> BANDW_ITEMS=registerItemGroup("bandw_items", new ItemStack(ModItems.BANISHED_MARK));
+    public static final RegistryKey<ItemGroup> BANDW_ITEMS=registerItemGroup("bandw_items", new ItemStack(ModItems.DARK_SHARD));
     public static final RegistryKey<ItemGroup> BANDW_BLOCKS=registerItemGroup("bandw_blocks", new ItemStack(ModBlocks.CORRUPTED_GRASS_BLOCK.asItem()));
     public static final RegistryKey<ItemGroup> BANDW_TEC=registerItemGroup("bandw_tec", new ItemStack(TecItems.TEC_DUST));
     private static RegistryKey<ItemGroup> keyOfItemGroup(String name){
@@ -91,6 +91,7 @@ public class ModItemGroups {
             ModItems.HALFSHADE_INGOT,
             ModItems.HALFSHADE_NUGGET,
             ModItems.HALFSHADE_STICK,
+            ModItems.HALFSHADE_UPGRADE,
             ModItems.LIGHT_STICK,
             ModItems.LIGHT_ROD,
             ModItems.LIGHT_PLATE,
