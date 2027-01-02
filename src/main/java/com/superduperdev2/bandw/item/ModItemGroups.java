@@ -18,9 +18,9 @@ import net.minecraft.text.Text;
 import net.minecraft.block.Block;
 
 public class ModItemGroups {
-    public static final RegistryKey<ItemGroup> BANDW_ITEMS=registerItemGroup("bandw_items", new ItemStack(ModItems.DARK_SHARD));
-    public static final RegistryKey<ItemGroup> BANDW_BLOCKS=registerItemGroup("bandw_blocks", new ItemStack(ModBlocks.CORRUPTED_GRASS_BLOCK.asItem()));
-    public static final RegistryKey<ItemGroup> BANDW_TEC=registerItemGroup("bandw_tec", new ItemStack(TecItems.TEC_DUST));
+    public static final RegistryKey<ItemGroup> ITEMS=registerItemGroup("bandw.items", new ItemStack(ModItems.DARK_SHARD));
+    public static final RegistryKey<ItemGroup> BLOCKS=registerItemGroup("bandw.blocks", new ItemStack(ModBlocks.CORRUPTED_GRASS_BLOCK.asItem()));
+    public static final RegistryKey<ItemGroup> TEC=registerItemGroup("bandw.tec", new ItemStack(TecItems.TEC_DUST));
     private static RegistryKey<ItemGroup> keyOfItemGroup(String name){
         return RegistryKey.of(Registries.ITEM_GROUP.getKey(), Identifier.of(Defiance.MOD_ID, name));
     };
@@ -131,17 +131,17 @@ public class ModItemGroups {
             ModItems.DARK_ENDERMAN_SPAWN_EGG,
             ModItems.WALKER_SPAWN_EGG
         };
-        ItemGroupEvents.modifyEntriesEvent(BANDW_ITEMS).register(itemGroup -> {
+        ItemGroupEvents.modifyEntriesEvent(ITEMS).register(itemGroup -> {
             for (Item item : items) {
                 itemGroup.add(item);
             };
         });
-        ItemGroupEvents.modifyEntriesEvent(BANDW_TEC).register(itemGroup -> {
+        ItemGroupEvents.modifyEntriesEvent(TEC).register(itemGroup -> {
             for (Item item : tec_items) {
                 itemGroup.add(item);
             };
         });
-        ItemGroupEvents.modifyEntriesEvent(BANDW_BLOCKS).register(itemGroup -> {
+        ItemGroupEvents.modifyEntriesEvent(BLOCKS).register(itemGroup -> {
             for (Block block : blocks) {
                 itemGroup.add(block.asItem());
             };
